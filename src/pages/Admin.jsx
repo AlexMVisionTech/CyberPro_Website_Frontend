@@ -29,7 +29,7 @@ import {
 } from 'lucide-react';
 import './Admin.css';
 
-const API_BASE = `${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/api`;
+const API_BASE = `${import.meta.env.VITE_API_URL || ''}/api`;
 
 const api = async (path, options = {}) => {
   const token = localStorage.getItem('cyberpro_admin_token');

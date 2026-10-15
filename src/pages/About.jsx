@@ -44,25 +44,25 @@ const VALUES = [
 ];
 
 const FACULTY = [
-  { initials: 'JM', name: 'John Mutunga', role: 'CEO & Founder, Cyberpro Global', creds: '', linkedin: 'https://www.linkedin.com/in/john-mutunga-242a7216/', img: '/images/faculty/Joe.webp' },
-  { initials: 'PO', name: 'Preston Odera', role: 'Executive Chairman', creds: '', linkedin: 'https://www.linkedin.com/in/preston-odera-06b72516/', img: '/images/faculty/odera.webp' },
-  { initials: 'OP', name: 'Orifah W. WYDLER Peter', role: 'Director, Cyberpro', creds: 'MSc ITM, ITIL, PRINCE2, CEH, CISM, CHFI, CISA', linkedin: 'https://www.linkedin.com/in/orifah-w-wydler-peter-msc-itm-itil-prince2-ceh-cism-chfi-cisa-01a90117/', img: '/images/faculty/orife.webp' },
-  { initials: 'BK', name: 'Benta Kamau', role: 'Director, AI Strategy, Governance & Digital Risk', creds: 'LLB, PgDL', linkedin: 'https://www.linkedin.com/in/benta-kamau/', img: '/images/faculty/benta.webp' },
-  { initials: 'MO', name: 'Martine Osike', role: 'Chief Technology Officer (CTO)', creds: '', linkedin: 'https://www.linkedin.com/in/martine-osike-636625b9/', img: '/images/faculty/martine.webp' },
-  { initials: 'MM', name: 'Mathew Mwakoma', role: 'Marketing Officer', creds: '', linkedin: 'https://www.linkedin.com/in/mathew-mwakoma-b167b9290', img: '/images/faculty/mathew.webp' },
-  { initials: 'JMu', name: 'Jeniffer Mutave', role: 'Business Manager', creds: '', linkedin: 'https://www.linkedin.com/in/jeniffer-mutave/', img: '/images/faculty/Jani.webp' },
-  { initials: 'CM', name: 'Christian Munene', role: 'Marketing lead', creds: '', linkedin: 'https://www.linkedin.com/in/christian-munene-54623a2b7/', img: '/images/faculty/munene.webp' },
-  { initials: 'JM', name: 'Mwera M. Alex', role: 'AI & Data Engineer', creds: '', linkedin: 'https://www.linkedin.com/in/alex-mwera-222256y/', img: '/images/faculty/alex.webp' },
-  { initials: 'SM', name: 'Sandra Brenda (Muriuki) Mukami Huma', role: 'Head of Human Resource', creds: '', linkedin: 'https://www.linkedin.com/in/sandra-brenda-mukami-612735307/', img: '/images/faculty/Sandra.webp' },
+  { initials: 'JM', name: 'John Mutunga', role: 'CEO & Founder, Cyberpro Global', creds: '', linkedin: 'https://www.linkedin.com/in/john-mutunga-242a7216/', img: '/images/faculty/Joe.webp?v=2' },
+  { initials: 'PO', name: 'Preston Odera', role: 'Executive Chairman', creds: '', linkedin: 'https://www.linkedin.com/in/preston-odera-06b72516/', img: '/images/faculty/odera.webp?v=2' },
+  { initials: 'OP', name: 'Orifah W. WYDLER Peter', role: 'Director, Cyberpro', creds: 'MSc ITM, ITIL, PRINCE2, CEH, CISM, CHFI, CISA', linkedin: 'https://www.linkedin.com/in/orifah-w-wydler-peter-msc-itm-itil-prince2-ceh-cism-chfi-cisa-01a90117/', img: '/images/faculty/orife.webp?v=2' },
+  { initials: 'BK', name: 'Benta Kamau', role: 'Director, AI Strategy, Governance & Digital Risk', creds: 'LLB, PgDL', linkedin: 'https://www.linkedin.com/in/benta-kamau/', img: '/images/faculty/benta.webp?v=2' },
+  { initials: 'MO', name: 'Martine Osike', role: 'Chief Technology Officer (CTO)', creds: '', linkedin: 'https://www.linkedin.com/in/martine-osike-636625b9/', img: '/images/faculty/martine.webp?v=2' },
+  { initials: 'MM', name: 'Mathew Mwakoma', role: 'Marketing Officer', creds: '', linkedin: 'https://www.linkedin.com/in/mathew-mwakoma-b167b9290', img: '/images/faculty/mathew.webp?v=2' },
+  { initials: 'JMu', name: 'Jeniffer Mutave', role: 'Business Manager', creds: '', linkedin: 'https://www.linkedin.com/in/jeniffer-mutave/', img: '/images/faculty/Jani.webp?v=2' },
+  { initials: 'CM', name: 'Christian Munene', role: 'Marketing lead', creds: '', linkedin: 'https://www.linkedin.com/in/christian-munene-54623a2b7/', img: '/images/faculty/munene.webp?v=2' },
+  { initials: 'JM', name: 'Mwera M. Alex', role: 'AI & Data Engineer', creds: '', linkedin: 'https://www.linkedin.com/in/alex-mwera-222256y/', img: '/images/faculty/alex.webp?v=2' },
+  { initials: 'SM', name: 'Sandra Brenda (Muriuki) Mukami Huma', role: 'Head of Human Resource', creds: '', linkedin: 'https://www.linkedin.com/in/sandra-brenda-mukami-612735307/', img: '/images/faculty/Sandra.webp?v=2' },
   { initials: 'ES', name: 'Emmaculate Chepkoech', role: 'UON Branch Manager', creds: '', linkedin: 'https://www.linkedin.com/in/emma-sybl-4004b5283' },
   { initials: 'KE', name: 'Emmanuel Kiptum', role: 'Software Engineer', creds: '', linkedin: '#', img: '' },
 ];
 
 const STORY_CHAPTERS = [
-  { num: '01', title: 'The Mission', copy: 'Bridging the gap between exponential technology and practical education.', img: '/images/cyberpro_story/1.webp' },
-  { num: '02', title: 'The Academy', copy: 'Certification-aligned programs across security, cloud, AI, and governance.', img: '/images/cyberpro_story/10.webp' },
-  { num: '03', title: 'The Labs', copy: 'Live-fire sandbox environments where practice beats theory.', img: '/images/cyberpro_story/5.webp' },
-  { num: '04', title: 'The Community', copy: 'Learners, partners, and researchers building Africa\u2019s digital resilience together.', img: '/images/cyberpro_story/8.webp' },
+  { num: '01', title: 'The Mission', copy: 'Bridging the gap between exponential technology and practical education.', img: '/images/cyberpro_story/1.webp?v=2' },
+  { num: '02', title: 'The Academy', copy: 'Certification-aligned programs across security, cloud, AI, and governance.', img: '/images/cyberpro_story/10.webp?v=2' },
+  { num: '03', title: 'The Labs', copy: 'Live-fire sandbox environments where practice beats theory.', img: '/images/cyberpro_story/5.webp?v=2' },
+  { num: '04', title: 'The Community', copy: 'Learners, partners, and researchers building Africa\u2019s digital resilience together.', img: '/images/cyberpro_story/8.webp?v=2' },
 ];
 
 export default function About() {

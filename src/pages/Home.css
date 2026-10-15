@@ -23,7 +23,7 @@
   background:
     linear-gradient(90deg, rgba(2, 8, 18, 0.96) 0%, rgba(2, 8, 18, 0.86) 31%, rgba(4, 18, 38, 0.48) 58%, rgba(2, 8, 18, 0.36) 100%),
     linear-gradient(180deg, rgba(2, 8, 18, 0.2) 0%, rgba(2, 8, 18, 0.16) 54%, rgba(2, 8, 18, 0.9) 100%),
-    url('/images/cyberpro-hero-lab.webp') center center / cover no-repeat;
+    url('/images/cyberpro-hero-lab.webp?v=2') center center / cover no-repeat;
   pointer-events: none;
   animation: heroImagePolish 10s ease-in-out infinite;
 }
@@ -2315,7 +2315,7 @@
   background:
     linear-gradient(90deg, rgba(3, 10, 20, 0.96) 0%, rgba(5, 18, 34, 0.9) 36%, rgba(5, 18, 34, 0.58) 64%, rgba(5, 18, 34, 0.42) 100%),
     linear-gradient(180deg, rgba(3, 10, 20, 0.06) 0%, rgba(3, 10, 20, 0.18) 56%, rgba(3, 10, 20, 0.95) 100%),
-    url('/images/cyberpro-hero-lab.webp') center center / cover no-repeat;
+    url('/images/cyberpro-hero-lab.webp?v=2') center center / cover no-repeat;
   animation: none;
 }
 
@@ -2656,7 +2656,7 @@
   .hero__bg {
     background:
       linear-gradient(180deg, rgba(3, 10, 20, 0.94), rgba(3, 10, 20, 0.74) 48%, rgba(3, 10, 20, 0.97)),
-      url('/images/cyberpro-hero-lab.webp') 62% center / cover no-repeat;
+      url('/images/cyberpro-hero-lab.webp?v=2') 62% center / cover no-repeat;
   }
 
   .hero__stage {
@@ -2723,7 +2723,7 @@
   background:
     linear-gradient(180deg, rgba(5, 12, 26, 0.72) 0%, rgba(5, 12, 26, 0.34) 44%, rgba(5, 12, 26, 0.9) 100%),
     linear-gradient(90deg, rgba(5, 12, 26, 0.76), rgba(7, 25, 51, 0.24), rgba(5, 12, 26, 0.62)),
-    url('/images/cyberpro-hero-lab.webp') center center / cover no-repeat;
+    url('/images/cyberpro-hero-lab.webp?v=2') center center / cover no-repeat;
 }
 
 .hero__academy {
@@ -3231,7 +3231,7 @@
   background:
     linear-gradient(90deg, rgba(5, 14, 27, .98) 0%, rgba(5, 14, 27, .93) 48%, rgba(5, 14, 27, .75) 100%),
     linear-gradient(180deg, rgba(5, 12, 26, .2) 0%, rgba(5, 12, 26, .74) 100%),
-    url('/images/cyberpro-hero-lab.webp') center center / cover no-repeat;
+    url('/images/cyberpro-hero-lab.webp?v=2') center center / cover no-repeat;
   animation: none;
 }
 
@@ -3715,7 +3715,7 @@
   background:
     linear-gradient(90deg, rgba(5, 17, 31, 0.88) 0%, rgba(5, 17, 31, 0.79) 45%, rgba(5, 17, 31, 0.58) 100%),
     linear-gradient(180deg, rgba(5, 17, 31, 0.08) 0%, rgba(5, 17, 31, 0.2) 58%, rgba(5, 17, 31, 0.78) 100%),
-    url('/images/cyberpro-hero-lab.webp') center center / cover no-repeat;
+    url('/images/cyberpro-hero-lab.webp?v=2') center center / cover no-repeat;
 }
 
 .home .hero__bg::before {
@@ -3949,7 +3949,7 @@
   background:
     linear-gradient(90deg, rgba(4, 12, 22, .68) 0%, rgba(4, 12, 22, .46) 48%, rgba(4, 12, 22, .28) 100%),
     linear-gradient(180deg, rgba(4, 12, 22, .2) 0%, rgba(4, 12, 22, .34) 60%, rgba(4, 12, 22, .82) 100%),
-    url('/images/cyberpro-hero-lab.webp') center 42% / cover no-repeat;
+    url('/images/cyberpro-hero-lab.webp?v=2') center 42% / cover no-repeat;
 }
 .home .hero__bg::before {
   background: linear-gradient(115deg, rgba(3, 15, 26, .25), rgba(13, 37, 49, .08) 58%, rgba(3, 12, 22, .22));
@@ -4273,7 +4273,7 @@
 .hero-nova__photo {
   position: absolute;
   inset: 0;
-  background: url('/images/cyberpro-hero-lab.webp') center 32% / cover no-repeat;
+  background: url('/images/cyberpro-hero-lab.webp?v=2') center 32% / cover no-repeat;
   opacity: 0.45;
   filter: contrast(1.02) brightness(1.02) blur(1.5px);
   mix-blend-mode: luminosity;
