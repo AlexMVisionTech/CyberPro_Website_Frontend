@@ -219,7 +219,7 @@ export default function Home() {
     || [...events].filter(event => eventTimestamp(event) >= Date.now()).sort((a, b) => eventTimestamp(a) - eventTimestamp(b))[0];
   const featuredProgram = programs[0];
   const featuredEventImage = featuredEvent?.title === 'Cyberweek Africa 2026'
-    ? '/images/events/cyberweek.png'
+    ? '/images/events/cyberweek.webp'
     : featuredEvent?.img;
   const featuredEventDays = (() => {
     if (!featuredEvent) return null;
