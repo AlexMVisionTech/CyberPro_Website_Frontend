@@ -49,6 +49,8 @@ export default function Events() {
     ...EVENT_CATS.filter(cat => events.some(e => e.cat === cat.key)),
   ];
   const filtered = activeTab === 'all' ? events : events.filter(e => e.cat === activeTab);
+  const fameIndex = galleryItems.findIndex(item => item.id === featuredFame?.id);
+  const fameTotal = galleryItems.length;
 
   return (
     <div>
@@ -169,8 +171,14 @@ export default function Events() {
                   alt={featuredFame.caption} 
                 />
                 <div className="fame-featured-overlay">
-                  <h3>{featuredFame.caption}</h3>
+                  <div className="fame-featured-caption" key={`cap-${featuredFame.id}`}>
+                    <span className="fame-featured-eyebrow">
+                      {String(fameIndex + 1).padStart(2, '0')} / {String(fameTotal).padStart(2, '0')} · Featured moment
+                    </span>
+                    <h3>{featuredFame.caption}</h3>
+                  </div>
                 </div>
+                <span className="fame-featured-progress" key={`prog-${featuredFame.id}`} aria-hidden="true" />
               </div>
 
               {/* Right: Interactive Thumbnail Grid */}
