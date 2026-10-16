@@ -215,12 +215,12 @@ export default function Home() {
   const { programs, loading: programsLoading, error: programsError } = usePrograms();
   const { items: events } = useApiCollection('/events');
   const filtered = (activeTab === 'all' ? programs : programs.filter(p => p.cat === activeTab)).slice(0, 6);
-  const featuredEvent = events.find(event => event.title === 'Cyberweek Africa 2026')
-    || [...events].filter(event => eventTimestamp(event) >= Date.now()).sort((a, b) => eventTimestamp(a) - eventTimestamp(b))[0];
+  // The featured event comes straight from the admin-managed collection:
+  // the nearest upcoming event, otherwise the first published event.
+  const featuredEvent = [...events].filter(event => eventTimestamp(event) >= Date.now()).sort((a, b) => eventTimestamp(a) - eventTimestamp(b))[0]
+    || events[0];
   const featuredProgram = programs[0];
-  const featuredEventImage = featuredEvent?.title === 'Cyberweek Africa 2026'
-    ? '/images/events/cyberweek.webp?v=2'
-    : featuredEvent?.img;
+  const featuredEventImage = featuredEvent?.img;
   const featuredEventDays = (() => {
     if (!featuredEvent) return null;
     const ts = eventTimestamp(featuredEvent);
