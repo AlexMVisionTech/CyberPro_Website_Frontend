@@ -1,7 +1,9 @@
-import { useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import { articles, corporateMetrics, corporateServices, events, gallery, publications, researchClusters } from '../data/demoContent';
 
-const collections = {
+const API_BASE = `${import.meta.env.VITE_API_URL || ''}/api`;
+
+const fallbacks = {
   '/events': events,
   '/gallery': gallery,
   '/articles': articles,
@@ -11,8 +13,31 @@ const collections = {
   '/corporate/metrics': corporateMetrics,
 };
 
-// Kept as a hook to minimize page changes; public collections are local demo content.
+// Live collection data from the API. Falls back to the bundled demo content
+// when the API is unreachable or a collection is still empty, so the public
+// site always renders.
 export default function useApiCollection(path) {
-  const items = useMemo(() => collections[path] || [], [path]);
-  return { items, loading: false, error: '' };
+  const fallback = fallbacks[path] || [];
+  const [items, setItems] = useState(fallback);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch(`${API_BASE}${path}`);
+        if (!res.ok) throw new Error(`Request failed (${res.status})`);
+        const data = await res.json();
+        if (!cancelled && Array.isArray(data) && data.length) setItems(data);
+      } catch (err) {
+        if (!cancelled) setError(err.message || 'Content could not be loaded.');
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [path]);
+
+  return { items, loading, error };
 }

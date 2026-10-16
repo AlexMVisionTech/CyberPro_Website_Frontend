@@ -25,11 +25,29 @@ import {
   Link as LinkIcon,
   Building2,
   BarChart3,
-  Inbox
+  Inbox,
+  FlaskConical,
+  BookMarked,
+  Images
 } from 'lucide-react';
 import './Admin.css';
 
 const API_BASE = `${import.meta.env.VITE_API_URL || ''}/api`;
+
+const SECTION_ENDPOINTS = {
+  'programs': '/programs',
+  'events': '/events',
+  'articles': '/articles',
+  'research-clusters': '/research/clusters',
+  'publications': '/research/publications',
+  'gallery': '/gallery',
+  'applications': '/applications',
+  'contacts': '/contact',
+  'media': '/media',
+  'corporate-services': '/corporate/services',
+  'corporate-metrics': '/corporate/metrics',
+  'corporate-inquiries': '/corporate/inquiries',
+};
 
 const api = async (path, options = {}) => {
   const token = localStorage.getItem('cyberpro_admin_token');
@@ -169,16 +187,7 @@ const Admin = () => {
     setLoading(true);
     setSectionError('');
     try {
-      let endpoint = '';
-      if (activeSection === 'programs') endpoint = '/programs';
-      else if (activeSection === 'events') endpoint = '/events';
-      else if (activeSection === 'articles') endpoint = '/articles';
-      else if (activeSection === 'applications') endpoint = '/applications';
-      else if (activeSection === 'contacts') endpoint = '/contact';
-      else if (activeSection === 'media') endpoint = '/media';
-      else if (activeSection === 'corporate-services') endpoint = '/corporate/services';
-      else if (activeSection === 'corporate-metrics') endpoint = '/corporate/metrics';
-      else if (activeSection === 'corporate-inquiries') endpoint = '/corporate/inquiries';
+      const endpoint = SECTION_ENDPOINTS[activeSection];
       
       if (endpoint) {
         const result = await api(endpoint);
@@ -261,20 +270,9 @@ const Admin = () => {
   const handleSave = async () => {
     setSaveLoading(true);
     try {
-      const corporateEndpoints = {
-        'corporate-services': '/corporate/services',
-        'corporate-metrics': '/corporate/metrics',
-      };
-      let endpoint = corporateEndpoints[activeSection] || `/${activeSection}`;
-      let method = 'POST';
-      
-      if (modalMode === 'edit') {
-        endpoint = `${corporateEndpoints[activeSection] || `/${activeSection}`}/${editingItem.id}`;
-        method = 'PUT';
-      }
-      
-      // For contacts API uses /contact, but state is contacts
-      if (activeSection === 'contacts') endpoint = modalMode === 'edit' ? `/contact/${editingItem.id}` : '/contact';
+      const base = SECTION_ENDPOINTS[activeSection];
+      let endpoint = modalMode === 'edit' ? `${base}/${editingItem.id}` : base;
+      let method = modalMode === 'edit' ? 'PUT' : 'POST';
       
       await api(endpoint, {
         method,
@@ -301,14 +299,7 @@ const Admin = () => {
     
     setDeleteLoading(true);
     try {
-      const corporateEndpoints = {
-        'corporate-services': '/corporate/services',
-        'corporate-metrics': '/corporate/metrics',
-        'corporate-inquiries': '/corporate/inquiries',
-      };
-      let endpoint = `${corporateEndpoints[activeSection] || `/${activeSection}`}/${deleteConfirm.id}`;
-      // Special case for contacts
-      if (activeSection === 'contacts') endpoint = `/contact/${deleteConfirm.id}`;
+      const endpoint = `${SECTION_ENDPOINTS[activeSection]}/${deleteConfirm.id}`;
       
       await api(endpoint, { method: 'DELETE' });
       
@@ -571,12 +562,94 @@ const Admin = () => {
             <input type="text" name="img" value={formData.img || ''} onChange={handleFormChange} />
           </div>
           <div className="admin-form-group">
+            <label>Location (e.g. Nairobi, Kenya / Online)</label>
+            <input type="text" name="location" value={formData.location || ''} onChange={handleFormChange} />
+          </div>
+          <div className="admin-form-group">
             <label>Link / URL</label>
             <input type="text" name="link" value={formData.link || ''} onChange={handleFormChange} />
           </div>
           <div className="admin-form-group">
             <label>Description</label>
             <textarea name="desc" value={formData.desc || ''} onChange={handleFormChange} required></textarea>
+          </div>
+        </>
+      );
+    }
+    
+    if (activeSection === 'research-clusters') {
+      return (
+        <>
+          <div className="admin-form-group">
+            <label>Title</label>
+            <input type="text" name="title" value={formData.title || ''} onChange={handleFormChange} required />
+          </div>
+          <div className="admin-form-row">
+            <div className="admin-form-group">
+              <label>Lead</label>
+              <input type="text" name="lead" value={formData.lead || ''} onChange={handleFormChange} required />
+            </div>
+            <div className="admin-form-group">
+              <label>Icon</label>
+              <select name="icon" value={formData.icon || 'FlaskConical'} onChange={handleFormChange}>
+                <option value="FlaskConical">Flask (FlaskConical)</option>
+                <option value="ShieldCheck">Shield (ShieldCheck)</option>
+                <option value="Cpu">Chip (Cpu)</option>
+                <option value="BrainCircuit">AI (BrainCircuit)</option>
+                <option value="Network">Network (Network)</option>
+                <option value="Lock">Lock (Lock)</option>
+              </select>
+            </div>
+          </div>
+          <div className="admin-form-group">
+            <label>Description</label>
+            <textarea name="desc" value={formData.desc || ''} onChange={handleFormChange} required></textarea>
+          </div>
+        </>
+      );
+    }
+    
+    if (activeSection === 'publications') {
+      return (
+        <>
+          <div className="admin-form-group">
+            <label>Title</label>
+            <input type="text" name="title" value={formData.title || ''} onChange={handleFormChange} required />
+          </div>
+          <div className="admin-form-row">
+            <div className="admin-form-group">
+              <label>Authors</label>
+              <input type="text" name="authors" value={formData.authors || ''} onChange={handleFormChange} required />
+            </div>
+            <div className="admin-form-group">
+              <label>Venue</label>
+              <input type="text" name="venue" value={formData.venue || ''} onChange={handleFormChange} required />
+            </div>
+          </div>
+          <div className="admin-form-row">
+            <div className="admin-form-group">
+              <label>Type</label>
+              <input type="text" name="type" value={formData.type || ''} onChange={handleFormChange} required placeholder="Journal paper" />
+            </div>
+            <div className="admin-form-group">
+              <label>Link / URL</label>
+              <input type="text" name="link" value={formData.link || ''} onChange={handleFormChange} />
+            </div>
+          </div>
+        </>
+      );
+    }
+    
+    if (activeSection === 'gallery') {
+      return (
+        <>
+          <div className="admin-form-group">
+            <label>Caption</label>
+            <input type="text" name="caption" value={formData.caption || ''} onChange={handleFormChange} required />
+          </div>
+          <div className="admin-form-group">
+            <label>Image URL</label>
+            <input type="text" name="img" value={formData.img || ''} onChange={handleFormChange} required />
           </div>
         </>
       );
@@ -755,6 +828,102 @@ const Admin = () => {
                   <td><span className="admin-badge admin-badge-orange">{item.cat}</span></td>
                   <td>{item.date}</td>
                   <td>{item.type}</td>
+                  <td>
+                    <div className="table-actions">
+                      <button className="admin-btn-icon" onClick={() => openEditModal(item)} title="Edit"><Edit size={16} /></button>
+                      <button className="admin-btn-icon delete" onClick={() => confirmDelete(item)} title="Delete"><Trash2 size={16} /></button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    }
+
+    if (activeSection === 'research-clusters') {
+      return (
+        <div className="admin-table-wrapper">
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Lead</th>
+                <th>Icon</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.map(item => (
+                <tr key={item.id}>
+                  <td className="cell-truncate"><strong>{item.title}</strong></td>
+                  <td>{item.lead}</td>
+                  <td>{item.icon}</td>
+                  <td>
+                    <div className="table-actions">
+                      <button className="admin-btn-icon" onClick={() => openEditModal(item)} title="Edit"><Edit size={16} /></button>
+                      <button className="admin-btn-icon delete" onClick={() => confirmDelete(item)} title="Delete"><Trash2 size={16} /></button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    }
+
+    if (activeSection === 'publications') {
+      return (
+        <div className="admin-table-wrapper">
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Authors</th>
+                <th>Venue</th>
+                <th>Type</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.map(item => (
+                <tr key={item.id}>
+                  <td className="cell-truncate"><strong>{item.title}</strong></td>
+                  <td className="cell-truncate">{item.authors}</td>
+                  <td>{item.venue}</td>
+                  <td>{item.type}</td>
+                  <td>
+                    <div className="table-actions">
+                      <button className="admin-btn-icon" onClick={() => openEditModal(item)} title="Edit"><Edit size={16} /></button>
+                      <button className="admin-btn-icon delete" onClick={() => confirmDelete(item)} title="Delete"><Trash2 size={16} /></button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    }
+
+    if (activeSection === 'gallery') {
+      return (
+        <div className="admin-table-wrapper">
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Caption</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.map(item => (
+                <tr key={item.id}>
+                  <td><img src={item.img} alt={item.caption} style={{ width: '64px', height: '44px', objectFit: 'cover', borderRadius: '4px' }} loading="lazy" /></td>
+                  <td className="cell-truncate"><strong>{item.caption}</strong></td>
                   <td>
                     <div className="table-actions">
                       <button className="admin-btn-icon" onClick={() => openEditModal(item)} title="Edit"><Edit size={16} /></button>
@@ -1188,6 +1357,30 @@ const Admin = () => {
             <span className="nav-badge">{stats.articles}</span>
           </button>
 
+          <button 
+            className={`admin-nav-item ${activeSection === 'research-clusters' ? 'active' : ''}`}
+            onClick={() => setActiveSection('research-clusters')}
+          >
+            <FlaskConical size={18} />
+            Research Clusters
+          </button>
+
+          <button 
+            className={`admin-nav-item ${activeSection === 'publications' ? 'active' : ''}`}
+            onClick={() => setActiveSection('publications')}
+          >
+            <BookMarked size={18} />
+            Publications
+          </button>
+
+          <button 
+            className={`admin-nav-item ${activeSection === 'gallery' ? 'active' : ''}`}
+            onClick={() => setActiveSection('gallery')}
+          >
+            <Images size={18} />
+            Gallery
+          </button>
+
           <span className="admin-nav-section-label">Admissions & enquiries</span>
           
           <button 
@@ -1244,6 +1437,9 @@ const Admin = () => {
             {activeSection === 'programs' && 'Manage Programs'}
             {activeSection === 'events' && 'Manage Events'}
             {activeSection === 'articles' && 'Manage Articles'}
+            {activeSection === 'research-clusters' && 'Manage Research Clusters'}
+            {activeSection === 'publications' && 'Manage Publications'}
+            {activeSection === 'gallery' && 'Manage Gallery'}
             {activeSection === 'applications' && 'Course Applications'}
             {activeSection === 'contacts' && 'Contact Messages'}
             {activeSection === 'media' && 'Media Library'}
@@ -1253,7 +1449,7 @@ const Admin = () => {
           </h1>
           
           <div className="admin-topbar-actions">
-            {['programs', 'events', 'articles', 'corporate-services', 'corporate-metrics'].includes(activeSection) && (
+            {['programs', 'events', 'articles', 'research-clusters', 'publications', 'gallery', 'corporate-services', 'corporate-metrics'].includes(activeSection) && (
               <button className="admin-btn admin-btn-primary" onClick={openCreateModal}>
                 <Plus size={16} /> Add New
               </button>
@@ -1327,7 +1523,7 @@ const Admin = () => {
         <div className="admin-modal-overlay" onClick={(e) => { if (e.target.classList.contains('admin-modal-overlay')) setModalOpen(false); }}>
           <div className="admin-modal">
             <div className="admin-modal-header">
-              <h2>{modalMode === 'create' ? 'Add New' : 'Edit'} {activeSection === 'corporate-services' ? 'Corporate Service' : activeSection === 'corporate-metrics' ? 'Corporate Metric' : activeSection.slice(0, -1).charAt(0).toUpperCase() + activeSection.slice(0, -1).slice(1)}</h2>
+              <h2>{modalMode === 'create' ? 'Add New' : 'Edit'} {activeSection === 'corporate-services' ? 'Corporate Service' : activeSection === 'corporate-metrics' ? 'Corporate Metric' : activeSection === 'research-clusters' ? 'Research Cluster' : activeSection === 'gallery' ? 'Gallery Item' : activeSection.slice(0, -1).charAt(0).toUpperCase() + activeSection.slice(0, -1).slice(1)}</h2>
               <button className="admin-modal-close" onClick={() => setModalOpen(false)}>
                 <X size={20} />
               </button>
