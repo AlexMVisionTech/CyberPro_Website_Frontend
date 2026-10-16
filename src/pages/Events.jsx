@@ -40,7 +40,7 @@ export default function Events() {
         const index = galleryItems.findIndex(item => item.id === prev?.id);
         return galleryItems[(index + 1) % galleryItems.length];
       });
-    }, 4000);
+    }, 6500);
     return () => clearInterval(timer);
   }, [galleryItems, featuredFame]);
 
