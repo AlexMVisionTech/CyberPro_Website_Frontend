@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, ArrowRight, ArrowLeft, User, BookOpen, Settings2, CheckCircle2 } from 'lucide-react';
+import { X, ArrowRight, ArrowLeft, User, BookOpen, Settings2, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
 import usePrograms from '../../hooks/usePrograms';
 import './ApplicationModal.css';
+
+const API_BASE = `${import.meta.env.VITE_API_URL || ''}/api`;
 
 const STEPS = [
   { label: 'Personal Info', icon: User },
@@ -29,6 +31,9 @@ export default function ApplicationModal({ isOpen, onClose, selectedProgram = ''
   const { programs, loading: programsLoading, error: programsError } = usePrograms();
   const [step, setStep] = useState(0);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [reference, setReference] = useState('');
   const [form, setForm] = useState({
     ...INITIAL_FORM,
     program: selectedProgram,
@@ -39,6 +44,9 @@ export default function ApplicationModal({ isOpen, onClose, selectedProgram = ''
   const resetForm = () => {
     setStep(0);
     setSubmitted(false);
+    setSubmitting(false);
+    setSubmitError('');
+    setReference('');
     setForm({ ...INITIAL_FORM, program: selectedProgram || '' });
   };
 
@@ -46,6 +54,9 @@ export default function ApplicationModal({ isOpen, onClose, selectedProgram = ''
     onClose();
     setStep(0);
     setSubmitted(false);
+    setSubmitting(false);
+    setSubmitError('');
+    setReference('');
     setForm({ ...INITIAL_FORM });
   };
 
@@ -64,11 +75,48 @@ export default function ApplicationModal({ isOpen, onClose, selectedProgram = ''
     };
   }, [isOpen]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (step !== 3) return;
+    if (step !== 3 || submitting) return;
 
-    setSubmitted(true);
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      const res = await fetch(`${API_BASE}/applications`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: form.fullName,
+          email: form.email,
+          phone: form.phone,
+          location: form.location,
+          program: form.program,
+          classFormat: form.classFormat,
+          studyMode: form.studyMode,
+          paymentPlan: form.paymentPlan,
+          startDate: form.startDate || null,
+          experienceLevel: form.experienceLevel,
+          notes: form.notes || null,
+        }),
+      });
+      if (!res.ok) {
+        let message = 'Submission failed. Please try again.';
+        try {
+          const payload = await res.json();
+          message = payload.detail || message;
+        } catch {
+          // keep default message when the response is not JSON
+        }
+        throw new Error(message);
+      }
+      const saved = await res.json();
+      setReference(saved?.id ? `CP-${String(saved.id).padStart(4, '0')}` : '');
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(err.message || 'Submission failed. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const canNext = () => {
@@ -89,10 +137,10 @@ export default function ApplicationModal({ isOpen, onClose, selectedProgram = ''
           <button className="modal-close" onClick={handleClose} aria-label="Close modal">
             <X size={20} />
           </button>
-          <h2 className="modal-hero__title" id="application-modal-title">{submitted ? 'Application Preview' : 'Start Your Application'}</h2>
+          <h2 className="modal-hero__title" id="application-modal-title">{submitted ? 'Application Received' : 'Start Your Application'}</h2>
           <p className="modal-hero__desc">
             {submitted
-              ? 'Review the details you entered. This preview has not been sent to the admissions team.'
+              ? 'Your application has been submitted successfully. Our admissions team will be in touch shortly.'
               : "Join Africa's premier cybersecurity and technology academy."}
           </p>
 
@@ -118,63 +166,31 @@ export default function ApplicationModal({ isOpen, onClose, selectedProgram = ''
           {submitted ? (
             <div className="step-content">
               <div className="submission-panel">
-                <div className="submission-panel__icon">
-                  <CheckCircle2 size={28} />
+                <div className="submission-panel__icon" aria-hidden="true">
+                  <svg className="success-check" viewBox="0 0 52 52">
+                    <circle className="success-check__circle" cx="26" cy="26" r="24" fill="none" />
+                    <path className="success-check__check" fill="none" d="M14 27l8 8 16-17" />
+                  </svg>
                 </div>
                 <div>
                   <h3 className="submission-panel__title">Thank you, {form.fullName || 'Applicant'}.</h3>
-                  <p className="submission-panel__desc">This is a local preview only. To submit your application, contact our admissions team using the details on the Contact page.</p>
+                  <p className="submission-panel__desc">Your application has been submitted to our admissions team. Keep your reference number for any follow-up communication.</p>
                 </div>
+                {reference && (
+                  <div className="submission-reference">
+                    <span>Reference number</span>
+                    <strong>{reference}</strong>
+                  </div>
+                )}
               </div>
 
-              <div className="review-card">
-                <h4 className="review-card__section">Application Summary</h4>
-                <div className="review-grid">
-                  <div className="review-item">
-                    <span className="review-item__label">Full Name</span>
-                    <span className="review-item__value">{form.fullName || '—'}</span>
-                  </div>
-                  <div className="review-item">
-                    <span className="review-item__label">Email Address</span>
-                    <span className="review-item__value">{form.email || '—'}</span>
-                  </div>
-                  <div className="review-item">
-                    <span className="review-item__label">Phone Number</span>
-                    <span className="review-item__value">{form.phone || '—'}</span>
-                  </div>
-                  <div className="review-item">
-                    <span className="review-item__label">City / Country</span>
-                    <span className="review-item__value">{form.location || '—'}</span>
-                  </div>
-                  <div className="review-item review-item--full">
-                    <span className="review-item__label">Selected Program</span>
-                    <span className="review-item__value review-item__value--highlight">{form.program || '—'}</span>
-                  </div>
-                  <div className="review-item">
-                    <span className="review-item__label">Class Format</span>
-                    <span className="review-item__value">{form.classFormat || '—'}</span>
-                  </div>
-                  <div className="review-item">
-                    <span className="review-item__label">Learning Mode</span>
-                    <span className="review-item__value">{form.studyMode || '—'}</span>
-                  </div>
-                  <div className="review-item">
-                    <span className="review-item__label">Payment Plan</span>
-                    <span className="review-item__value">{form.paymentPlan || '—'}</span>
-                  </div>
-                  <div className="review-item">
-                    <span className="review-item__label">Preferred Start Date</span>
-                    <span className="review-item__value">{form.startDate || 'Not specified'}</span>
-                  </div>
-                  <div className="review-item">
-                    <span className="review-item__label">Experience Level</span>
-                    <span className="review-item__value">{form.experienceLevel || '—'}</span>
-                  </div>
-                  <div className="review-item review-item--full">
-                    <span className="review-item__label">Career Goals / Notes</span>
-                    <span className="review-item__value">{form.notes || 'Not specified'}</span>
-                  </div>
-                </div>
+              <div className="next-steps">
+                <span className="next-steps__title">What happens next</span>
+                <ol className="next-steps__list">
+                  <li>Our admissions team reviews your application within 2 business days.</li>
+                  <li>You will receive a call or email to schedule a guidance interview.</li>
+                  <li>We confirm your enrollment and share your onboarding schedule.</li>
+                </ol>
               </div>
 
               <div className="modal-actions">
@@ -334,9 +350,10 @@ export default function ApplicationModal({ isOpen, onClose, selectedProgram = ''
           {/* Step 4: Review */}
           {step === 3 && (
             <div className="step-content">
-              <p style={{ fontSize: '14px', color: 'var(--text-secondary)', marginBottom: '4px' }}>
-                Please review your details below. This preview is not submitted to Cyberpro.
-              </p>
+              <div className="review-note">
+                <ShieldCheck size={16} aria-hidden="true" />
+                <p>Please review your details below. You will receive a reference number once your application is submitted.</p>
+              </div>
 
               <div className="review-card">
                 <h4 className="review-card__section">Personal Information</h4>
@@ -420,9 +437,14 @@ export default function ApplicationModal({ isOpen, onClose, selectedProgram = ''
           )}
 
           {/* Navigation Buttons */}
+          {submitError && (
+            <div className="submit-error" role="alert">
+              {submitError}
+            </div>
+          )}
           <div className="modal-actions">
             {step > 0 && (
-              <button type="button" className="btn btn-outline btn-md" onClick={() => setStep(step - 1)}>
+              <button type="button" className="btn btn-outline btn-md" onClick={() => setStep(step - 1)} disabled={submitting}>
                 <ArrowLeft size={16} /> Back
               </button>
             )}
@@ -432,11 +454,17 @@ export default function ApplicationModal({ isOpen, onClose, selectedProgram = ''
                 Continue <ArrowRight size={16} />
               </button>
             ) : (
-              <button type="submit" className="btn btn-primary btn-lg">
-                Preview Application <ArrowRight size={16} />
+              <button type="submit" className="btn btn-primary btn-lg" disabled={submitting}>
+                {submitting
+                  ? <><Loader2 size={17} className="btn-spinner" aria-hidden="true" /> Submitting…</>
+                  : <>Submit Application <ArrowRight size={16} /></>}
               </button>
             )}
           </div>
+          <p className="modal-privacy">
+            <ShieldCheck size={13} aria-hidden="true" />
+            Your details are stored securely and reviewed by the Cyberpro admissions team only.
+          </p>
             </>
           )}
         </form>

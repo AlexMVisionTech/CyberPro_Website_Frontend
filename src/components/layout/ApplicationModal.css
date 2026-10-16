@@ -483,6 +483,7 @@ select.form-input {
 
 .submission-panel {
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
   align-items: flex-start;
   padding: 20px;
@@ -648,4 +649,182 @@ select.form-input {
   .modal-actions .btn {
     flex: 1 1 auto;
   }
+}
+
+/* ============================================
+   SUBMISSION STATES & PROFESSIONAL REFINEMENTS
+   ============================================ */
+
+/* Animated confirmation checkmark inside the icon tile. */
+.success-check {
+  width: 30px;
+  height: 30px;
+}
+
+.success-check__circle {
+  stroke: white;
+  stroke-width: 2.4;
+  stroke-dasharray: 152;
+  stroke-dashoffset: 152;
+  animation: checkCircle 0.55s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards;
+}
+
+.success-check__check {
+  stroke: white;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: checkTick 0.35s cubic-bezier(0.65, 0, 0.35, 1) 0.55s forwards;
+}
+
+@keyframes checkCircle {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes checkTick {
+  to { stroke-dashoffset: 0; }
+}
+
+.submission-reference {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  flex-basis: 100%;
+}
+
+.submission-reference span {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.submission-reference strong {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+
+.next-steps {
+  margin-top: 20px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: white;
+  border: 1px solid rgba(7, 25, 51, 0.08);
+  box-shadow: 0 1px 2px rgba(7, 25, 51, 0.04);
+}
+
+.next-steps__title {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.next-steps__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: steps;
+}
+
+.next-steps__list li {
+  position: relative;
+  counter-increment: steps;
+  padding-left: 34px;
+  font-size: 13.5px;
+  color: var(--text-secondary, #4b5563);
+  line-height: 1.6;
+}
+
+.next-steps__list li + li {
+  margin-top: 10px;
+}
+
+.next-steps__list li::before {
+  content: counter(steps, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+  background: rgba(254, 1, 28, 0.08);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.review-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(7, 25, 51, 0.04);
+  border: 1px solid rgba(7, 25, 51, 0.07);
+  color: var(--primary);
+}
+
+.review-note p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-secondary, #4b5563);
+}
+
+.submit-error {
+  display: flex;
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(254, 1, 28, 0.06);
+  border: 1px solid rgba(254, 1, 28, 0.25);
+  color: #b00015;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.modal-privacy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 14px 0 0;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: rgba(7, 25, 51, 0.45);
+}
+
+.btn-spinner {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .success-check__circle,
+  .success-check__check,
+  .btn-spinner {
+    animation: none;
+  }
+  .success-check__circle { stroke-dashoffset: 0; }
+  .success-check__check { stroke-dashoffset: 0; }
 }
