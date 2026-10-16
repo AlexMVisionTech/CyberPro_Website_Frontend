@@ -22,6 +22,7 @@
 .modal-container {
   width: min(100%, 760px);
   max-height: 92vh;
+  max-height: 92dvh;
   overflow: hidden;
   background: #f7f8fb;
   border: 1px solid rgba(254, 1, 28, 0.18);
@@ -199,7 +200,9 @@
 
 .modal-form {
   max-height: calc(92vh - 210px);
+  max-height: calc(92dvh - 210px);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 30px 34px 32px;
   display: flex;
   flex-direction: column;
@@ -295,12 +298,8 @@
   transform: translateY(-1px);
 }
 
-.form-input[type="month"],
 select.form-input {
   color: var(--text-primary);
-}
-
-select.form-input {
   cursor: pointer;
 }
 
@@ -597,6 +596,7 @@ select.form-input {
 
   .modal-form {
     max-height: calc(92vh - 190px);
+    max-height: calc(92dvh - 190px);
     padding: 22px 20px 24px;
   }
 

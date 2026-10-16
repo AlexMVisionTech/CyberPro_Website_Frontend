@@ -67,11 +67,30 @@ export default function ApplicationModal({ isOpen, onClose, selectedProgram = ''
   }, [selectedProgram]);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) return undefined;
+    // iOS Safari ignores body overflow hidden, so lock the page with
+    // position: fixed and restore the scroll position on close.
+    const scrollY = window.scrollY;
+    const previousPosition = document.body.style.position;
+    const previousTop = document.body.style.top;
+    const previousLeft = document.body.style.left;
+    const previousRight = document.body.style.right;
+    const previousWidth = document.body.style.width;
     const previousOverflow = document.body.style.overflow;
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
     document.body.style.overflow = 'hidden';
     return () => {
+      document.body.style.position = previousPosition;
+      document.body.style.top = previousTop;
+      document.body.style.left = previousLeft;
+      document.body.style.right = previousRight;
+      document.body.style.width = previousWidth;
       document.body.style.overflow = previousOverflow;
+      window.scrollTo(0, scrollY);
     };
   }, [isOpen]);
 
@@ -327,7 +346,7 @@ export default function ApplicationModal({ isOpen, onClose, selectedProgram = ''
               <div className="form-row">
                 <div className="form-group">
                   <label className="form-label">Preferred Start Date</label>
-                  <input type="month" className="form-input" value={form.startDate} onChange={e => update('startDate', e.target.value)} />
+                  <input type="text" className="form-input" placeholder="e.g. November 2026" value={form.startDate} onChange={e => update('startDate', e.target.value)} />
                 </div>
                 <div className="form-group">
                   <label className="form-label">Experience Level *</label>
