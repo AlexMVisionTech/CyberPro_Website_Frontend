@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import Partners from '../components/sections/Partners';
+import CobeGlobe from '../components/CobeGlobe';
 import usePrograms from '../hooks/usePrograms';
 import useApiCollection from '../hooks/useApiCollection';
 import './Home.css';
@@ -122,87 +123,6 @@ const TESTIMONIALS = [
   { initials: 'JN', name: 'Joseph Njuguna', role: 'Cloud Specialist at KCB Bank', quote: 'The AWS certification preparation sessions helped me pass on my first attempt. The lab simulation was extremely close to real-world production.' },
 ];
 
-const GLOBE_LATITUDES = Array.from({ length: 9 }, (_, index) => -64 + index * 16);
-const GLOBE_LONGITUDES = Array.from({ length: 12 }, (_, index) => index * 15);
-
-function GlobeMatrix({ rotation }) {
-  const longitude = `rotateY(${rotation}deg)`;
-  return (
-    <div className="hero__globe-scene" aria-label="Rotating three-dimensional Cyberpro network globe">
-      <div className="hero__globe-halo" />
-      <span className="hero__globe-bezel" aria-hidden="true" />
-      <div className="hero__globe-shell">
-        <div className="hero__globe-sphere">
-          <div className="hero__globe-surface" />
-          <div className="hero__globe-continents" />
-          <div className="hero__globe-grid" style={{ transform: longitude }}>
-            {GLOBE_LATITUDES.map(latitude => <span className="hero__globe-latitude" key={latitude} style={{ '--latitude': `${latitude}deg` }} />)}
-            {GLOBE_LONGITUDES.map(degree => <span className={`hero__globe-longitude${degree === 0 ? ' hero__globe-longitude--scanner' : ''}`} key={degree} style={{ transform: `rotateY(${degree}deg)` }} />)}
-          </div>
-          <div className="hero__globe-network" aria-label="Academia, industry, and government connected through Cyberpro">
-              <svg className="hero__globe-network-map" viewBox="0 0 300 300" aria-hidden="true">
-                <defs><linearGradient id="networkFlow" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#ff5f6f" /><stop offset=".52" stopColor="#b18cff" /><stop offset="1" stopColor="#7dd3fc" /></linearGradient></defs>
-                <path className="hero__globe-network-arc hero__globe-network-arc--academia" d="M52 78 Q112 77 150 150" />
-                <path className="hero__globe-network-arc hero__globe-network-arc--industry" d="M248 78 Q188 77 150 150" />
-                <path className="hero__globe-network-arc hero__globe-network-arc--government" d="M150 264 Q122 205 150 150" />
-                <circle className="hero__globe-network-endpoint hero__globe-network-endpoint--academia" cx="52" cy="78" r="4">
-                  <animate attributeName="r" values="4;5.4;4" dur="3.2s" repeatCount="indefinite" />
-                </circle>
-                <circle className="hero__globe-network-endpoint hero__globe-network-endpoint--industry" cx="248" cy="78" r="4">
-                  <animate attributeName="r" values="4;5.4;4" dur="3.2s" begin="1s" repeatCount="indefinite" />
-                </circle>
-                <circle className="hero__globe-network-endpoint hero__globe-network-endpoint--government" cx="150" cy="264" r="4">
-                  <animate attributeName="r" values="4;5.4;4" dur="3.2s" begin="2s" repeatCount="indefinite" />
-                </circle>
-                <circle className="hero__globe-network-pulse hero__globe-network-pulse--academia" r="2.6" fill="#7dd3fc" opacity="0">
-                  <animateMotion dur="5.5s" repeatCount="indefinite" path="M52 78 Q112 77 150 150" />
-                  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="5.5s" repeatCount="indefinite" />
-                </circle>
-                <circle className="hero__globe-network-pulse hero__globe-network-pulse--industry" r="2.6" fill="#b18cff" opacity="0">
-                  <animateMotion dur="6.5s" begin="0.9s" repeatCount="indefinite" path="M248 78 Q188 77 150 150" />
-                  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="6.5s" begin="0.9s" repeatCount="indefinite" />
-                </circle>
-                <circle className="hero__globe-network-pulse hero__globe-network-pulse--government" r="2.6" fill="#ff5f6f" opacity="0">
-                  <animateMotion dur="7s" begin="1.7s" repeatCount="indefinite" path="M150 264 Q122 205 150 150" />
-                  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="7s" begin="1.7s" repeatCount="indefinite" />
-                </circle>
-                <path className="hero__globe-network-threat" d="M-34,-18 Q-6,10 28,42" />
-                <path className="hero__globe-network-threat" d="M334,262 Q300,246 272,212" />
-                <circle className="hero__globe-network-threat-pulse" r="2.2" fill="#ff5f6f" opacity="0">
-                  <animateMotion dur="2.8s" repeatCount="indefinite" path="M-34,-18 Q-6,10 28,42" />
-                  <animate attributeName="opacity" values="0;1;1;0.9;0" keyTimes="0;0.1;0.8;0.9;1" dur="2.8s" repeatCount="indefinite" />
-                </circle>
-                <circle className="hero__globe-network-threat-pulse" r="2.2" fill="#ff5f6f" opacity="0">
-                  <animateMotion dur="3.7s" begin="1.2s" repeatCount="indefinite" path="M334,262 Q300,246 272,212" />
-                  <animate attributeName="opacity" values="0;1;1;0.9;0" keyTimes="0;0.1;0.8;0.9;1" dur="3.7s" begin="1.2s" repeatCount="indefinite" />
-                </circle>
-                <circle className="hero__globe-network-flash" cx="28" cy="42" r="1" opacity="0">
-                  <animate attributeName="r" values="1;1;12" keyTimes="0;0.82;1" dur="2.8s" repeatCount="indefinite" />
-                  <animate attributeName="opacity" values="0;0;0.9;0" keyTimes="0;0.82;0.9;1" dur="2.8s" repeatCount="indefinite" />
-                </circle>
-                <circle className="hero__globe-network-flash" cx="272" cy="212" r="1" opacity="0">
-                  <animate attributeName="r" values="1;1;12" keyTimes="0;0.82;1" dur="3.7s" begin="1.2s" repeatCount="indefinite" />
-                  <animate attributeName="opacity" values="0;0;0.9;0" keyTimes="0;0.82;0.9;1" dur="3.7s" begin="1.2s" repeatCount="indefinite" />
-                </circle>
-              </svg>
-              <span className="hero__globe-network-name hero__globe-network-name--academia">ACADEMIA</span>
-              <span className="hero__globe-network-name hero__globe-network-name--industry">INDUSTRY</span>
-              <span className="hero__globe-network-name hero__globe-network-name--government">GOVERNMENT</span>
-              <span className="hero__globe-network-brand"><img src="/logo%20blue.jpg" alt="Cyberpro" /></span>
-          </div>
-          <span className="hero__globe-scan" aria-hidden="true" />
-          <span className="hero__globe-specular" aria-hidden="true" />
-          <span className="hero__globe-specular hero__globe-specular--rim" aria-hidden="true" />
-          <div className="hero__globe-front-glow" />
-        </div>
-      </div>
-      <div className="hero__globe-orbit hero__globe-orbit--one"><i /></div>
-      <div className="hero__globe-orbit hero__globe-orbit--two"><i /></div>
-      <div className="hero__globe-signal hero__globe-signal--one" />
-      <div className="hero__globe-signal hero__globe-signal--two" />
-    </div>
-  );
-}
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState('all');
@@ -268,6 +188,60 @@ export default function Home() {
 
   const releaseGlobe = () => { globeDragX.current = null; };
 
+  // Join the Fig. 01-03 callouts to the logo with measured hairlines:
+  // endpoints are read from the live DOM (note edges -> seal edge) and
+  // recomputed on resize, so the tethers always land on the logo.
+  const noteEls = useRef([]);
+  const notesLinksRef = useRef(null);
+  const globeWrapRef = useRef(null);
+
+  useEffect(() => {
+    const svg = notesLinksRef.current;
+    const wrap = globeWrapRef.current;
+    if (!svg || !wrap) return;
+    const lines = Array.from(svg.querySelectorAll('line'));
+    const gradients = Array.from(svg.querySelectorAll('linearGradient'));
+
+    const layout = () => {
+      const box = svg.parentElement.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+      svg.setAttribute('width', box.width);
+      svg.setAttribute('height', box.height);
+      const wrapRect = wrap.getBoundingClientRect();
+      const cx = wrapRect.left - box.left + wrapRect.width / 2;
+      const cy = wrapRect.top - box.top + wrapRect.height / 2;
+      noteEls.current.forEach((note, index) => {
+        const line = lines[index];
+        const gradient = gradients[index];
+        if (!note || !line) return;
+        const rect = note.getBoundingClientRect();
+        const ax = index === 0 ? rect.right - box.left : rect.left - box.left;
+        const ay = rect.top - box.top + rect.height / 2;
+        // Stop at the seal's edge so the line joins the logo cleanly
+        const dx = cx - ax;
+        const dy = cy - ay;
+        const distance = Math.hypot(dx, dy) || 1;
+        const seal = 24;
+        const ex = cx - (dx / distance) * seal;
+        const ey = cy - (dy / distance) * seal;
+        line.setAttribute('x1', ax.toFixed(1));
+        line.setAttribute('y1', ay.toFixed(1));
+        line.setAttribute('x2', ex.toFixed(1));
+        line.setAttribute('y2', ey.toFixed(1));
+        if (gradient) {
+          gradient.setAttribute('x1', ax.toFixed(1));
+          gradient.setAttribute('y1', ay.toFixed(1));
+          gradient.setAttribute('x2', ex.toFixed(1));
+          gradient.setAttribute('y2', ey.toFixed(1));
+        }
+      });
+    };
+
+    layout();
+    window.addEventListener('resize', layout);
+    return () => window.removeEventListener('resize', layout);
+  }, []);
+
   const featuredProgramSlug = featuredProgram ? programSlug(featuredProgram) : '/programs';
   const programTiers = ['foundation', 'intermediate', 'advanced', 'expert'].filter(cat => programs.some(p => p.cat === cat));
   const programTabs = [{ key: 'all', label: 'All Programs' }, ...programTiers.map(cat => ({ key: cat, label: CAT_LABELS[cat] }))];
@@ -329,39 +303,50 @@ export default function Home() {
           </div>
 
           <div className="hero-nova__visual">
-            <div className="hero__globe-panel" style={{ '--globe-sway': `${(Math.sin((globeRotation * Math.PI) / 180) * 10).toFixed(2)}deg` }}>
+            <div className="hero__globe-panel">
               <div
                 className="hero__globe-wrap"
+                ref={globeWrapRef}
                 onPointerDown={dragGlobe}
                 onPointerMove={moveGlobe}
                 onPointerUp={releaseGlobe}
                 onPointerCancel={releaseGlobe}
               >
-                <GlobeMatrix rotation={globeRotation} />
+                <CobeGlobe rotation={globeRotation} />
               </div>
               <span className="hero__globe-values-rule" aria-hidden="true" />
               <div className="hero__globe-values" aria-label="Technology, Security, Resilience">
-                <span className="hero__globe-values-word hero__globe-values-word--tech"><svg className="hero__globe-values-wave" viewBox="0 0 26 8" aria-hidden="true"><path d="M1 4 Q4 0.8 7 4 T13 4 T19 4 T25 4" /></svg>Technology</span>
+                <span className="hero__globe-values-word hero__globe-values-word--tech">Technology</span>
                 <i aria-hidden="true" />
-                <span className="hero__globe-values-word hero__globe-values-word--sec"><svg className="hero__globe-values-wave" viewBox="0 0 26 8" aria-hidden="true"><path d="M1 4 Q4 0.8 7 4 T13 4 T19 4 T25 4" /></svg>Security</span>
+                <span className="hero__globe-values-word hero__globe-values-word--sec">Security</span>
                 <i aria-hidden="true" />
-                <span className="hero__globe-values-word hero__globe-values-word--res"><svg className="hero__globe-values-wave" viewBox="0 0 26 8" aria-hidden="true"><path d="M1 4 Q4 0.8 7 4 T13 4 T19 4 T25 4" /></svg>Resilience</span>
+                <span className="hero__globe-values-word hero__globe-values-word--res">Resilience</span>
               </div>
               <div className="hero__globe-notes" aria-label="Cyberpro Global at a glance">
-                <div className="hero__globe-note hero__globe-note--outcomes">
-                  <i className="hero__globe-note-leader" aria-hidden="true" />
+                <svg className="hero__globe-notes-links" aria-hidden="true" ref={notesLinksRef}>
+                  <defs>
+                    {[0, 1, 2].map(index => (
+                      <linearGradient key={index} id={`fig-link-${index}`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="0">
+                        <stop offset="0" stopColor="rgba(148, 190, 233, 0.6)" />
+                        <stop offset="1" stopColor="rgba(148, 190, 233, 0.14)" />
+                      </linearGradient>
+                    ))}
+                  </defs>
+                  {[0, 1, 2].map(index => (
+                    <line key={index} x1="0" y1="0" x2="0" y2="0" stroke={`url(#fig-link-${index})`} strokeWidth="1" strokeLinecap="round" />
+                  ))}
+                </svg>
+                <div className="hero__globe-note hero__globe-note--outcomes" ref={el => { noteEls.current[0] = el; }}>
                   <p className="hero__globe-note-figure"><b>94</b><span>%</span></p>
-                  <p className="hero__globe-note-copy"><span className="hero__globe-note-index">Fig. 01</span><strong>Alumni employment</strong><small>Working in the field after graduation</small></p>
+                  <p className="hero__globe-note-copy"><strong>Alumni employment</strong><small>Working in the field after graduation</small></p>
                 </div>
-                <div className="hero__globe-note hero__globe-note--partners">
-                  <i className="hero__globe-note-leader" aria-hidden="true" />
+                <div className="hero__globe-note hero__globe-note--partners" ref={el => { noteEls.current[1] = el; }}>
                   <p className="hero__globe-note-figure"><b>45</b><span>+</span></p>
-                  <p className="hero__globe-note-copy"><span className="hero__globe-note-index">Fig. 02</span><strong>Partner organizations</strong><small>Employers, universities &amp; governments</small></p>
+                  <p className="hero__globe-note-copy"><strong>Partner organizations</strong><small>Employers, universities &amp; governments</small></p>
                 </div>
-                <div className="hero__globe-note hero__globe-note--labs">
-                  <i className="hero__globe-note-leader" aria-hidden="true" />
+                <div className="hero__globe-note hero__globe-note--labs" ref={el => { noteEls.current[2] = el; }}>
                   <p className="hero__globe-note-figure"><b>24</b><span>/7</span></p>
-                  <p className="hero__globe-note-copy"><span className="hero__globe-note-index">Fig. 03</span><strong>Live-fire labs</strong><small>The cyber range never closes</small></p>
+                  <p className="hero__globe-note-copy"><strong>Live-fire labs</strong><small>The cyber range never closes</small></p>
                 </div>
               </div>
             </div>
