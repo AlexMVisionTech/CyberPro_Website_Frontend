@@ -16,6 +16,11 @@ export default function usePrograms() {
       try {
         const res = await fetch(`${API_BASE}/programs`);
         if (!res.ok) throw new Error(`Request failed (${res.status})`);
+        const contentType = res.headers.get('content-type') || '';
+        if (!contentType.includes('json')) {
+          // Not the API (e.g. an SPA fallback page) — keep the bundled catalog.
+          return;
+        }
         const data = await res.json();
         if (!cancelled && Array.isArray(data) && data.length) setPrograms(data);
       } catch (err) {
@@ -33,6 +38,8 @@ export default function usePrograms() {
 export async function fetchPrograms() {
   const res = await fetch(`${API_BASE}/programs`);
   if (!res.ok) throw new Error(`Request failed (${res.status})`);
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('json')) return demoPrograms;
   const data = await res.json();
   return data.length ? data : demoPrograms;
 }

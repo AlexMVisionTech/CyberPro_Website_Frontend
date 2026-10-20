@@ -28,6 +28,11 @@ export default function useApiCollection(path) {
       try {
         const res = await fetch(`${API_BASE}${path}`);
         if (!res.ok) throw new Error(`Request failed (${res.status})`);
+        const contentType = res.headers.get('content-type') || '';
+        if (!contentType.includes('json')) {
+          // Not the API (e.g. an SPA fallback page) — keep the bundled fallback.
+          return;
+        }
         const data = await res.json();
         if (!cancelled && Array.isArray(data) && data.length) setItems(data);
       } catch (err) {

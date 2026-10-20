@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Server, ArrowRight, ChevronRight, Star, Building2, GraduationCap,
-  CalendarDays, ChevronLeft, Radar, Clock
+  CalendarDays, ChevronLeft, Clock
 } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import Partners from '../components/sections/Partners';
@@ -274,13 +274,6 @@ export default function Home() {
 
   const activeAudience = HERO_AUDIENCES.find(a => a.key === audience) ?? HERO_AUDIENCES[0];
   const eyebrowText = useTypewriter('ADMISSIONS OPEN · 2026 COHORTS');
-  const [hudCount, setHudCount] = useState(1284);
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const countTimer = setInterval(() => setHudCount(c => c + Math.floor(Math.random() * 3) + 1), 2400);
-    return () => clearInterval(countTimer);
-  }, []);
 
   return (
     <div className="home">
@@ -292,7 +285,6 @@ export default function Home() {
           <span className="hero-nova__aurora hero-nova__aurora--crimson" />
           <span className="hero-nova__aurora hero-nova__aurora--azure" />
           <span className="hero-nova__aurora hero-nova__aurora--violet" />
-          <span className="hero-nova__gridlines" />
           <span className="hero-nova__stars">
             <i /><i /><i /><i /><i /><i /><i /><i /><i /><i />
           </span>
@@ -337,11 +329,7 @@ export default function Home() {
           </div>
 
           <div className="hero-nova__visual">
-            <div className="hero__globe-panel">
-              <div className="hero__globe-hud" aria-label="Cyberpro network status">
-                <span className="hero__globe-hud-brand"><Radar size={15} /><span><small>CYBERPRO / NETWORK 01</small><strong>GLOBAL DIGITAL NETWORK</strong></span></span>
-                <span className="hero__globe-hud-live"><i /><span><small>NETWORK STATUS</small><strong><b>{hudCount.toLocaleString()}</b> LIVE CONNECTIONS</strong></span></span>
-              </div>
+            <div className="hero__globe-panel" style={{ '--globe-sway': `${(Math.sin((globeRotation * Math.PI) / 180) * 10).toFixed(2)}deg` }}>
               <div
                 className="hero__globe-wrap"
                 onPointerDown={dragGlobe}
@@ -353,11 +341,28 @@ export default function Home() {
               </div>
               <span className="hero__globe-values-rule" aria-hidden="true" />
               <div className="hero__globe-values" aria-label="Technology, Security, Resilience">
-                <span className="hero__globe-values-word hero__globe-values-word--tech">Technology</span>
+                <span className="hero__globe-values-word hero__globe-values-word--tech"><svg className="hero__globe-values-wave" viewBox="0 0 26 8" aria-hidden="true"><path d="M1 4 Q4 0.8 7 4 T13 4 T19 4 T25 4" /></svg>Technology</span>
                 <i aria-hidden="true" />
-                <span className="hero__globe-values-word hero__globe-values-word--sec">Security</span>
+                <span className="hero__globe-values-word hero__globe-values-word--sec"><svg className="hero__globe-values-wave" viewBox="0 0 26 8" aria-hidden="true"><path d="M1 4 Q4 0.8 7 4 T13 4 T19 4 T25 4" /></svg>Security</span>
                 <i aria-hidden="true" />
-                <span className="hero__globe-values-word hero__globe-values-word--res">Resilience</span>
+                <span className="hero__globe-values-word hero__globe-values-word--res"><svg className="hero__globe-values-wave" viewBox="0 0 26 8" aria-hidden="true"><path d="M1 4 Q4 0.8 7 4 T13 4 T19 4 T25 4" /></svg>Resilience</span>
+              </div>
+              <div className="hero__globe-notes" aria-label="Cyberpro Global at a glance">
+                <div className="hero__globe-note hero__globe-note--outcomes">
+                  <i className="hero__globe-note-leader" aria-hidden="true" />
+                  <p className="hero__globe-note-figure"><b>94</b><span>%</span></p>
+                  <p className="hero__globe-note-copy"><span className="hero__globe-note-index">Fig. 01</span><strong>Alumni employment</strong><small>Working in the field after graduation</small></p>
+                </div>
+                <div className="hero__globe-note hero__globe-note--partners">
+                  <i className="hero__globe-note-leader" aria-hidden="true" />
+                  <p className="hero__globe-note-figure"><b>45</b><span>+</span></p>
+                  <p className="hero__globe-note-copy"><span className="hero__globe-note-index">Fig. 02</span><strong>Partner organizations</strong><small>Employers, universities &amp; governments</small></p>
+                </div>
+                <div className="hero__globe-note hero__globe-note--labs">
+                  <i className="hero__globe-note-leader" aria-hidden="true" />
+                  <p className="hero__globe-note-figure"><b>24</b><span>/7</span></p>
+                  <p className="hero__globe-note-copy"><span className="hero__globe-note-index">Fig. 03</span><strong>Live-fire labs</strong><small>The cyber range never closes</small></p>
+                </div>
               </div>
             </div>
           </div>

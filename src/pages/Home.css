@@ -4340,18 +4340,6 @@
   50% { transform: translate3d(40px, 30px, 0) scale(1.08); }
 }
 
-.hero-nova__gridlines {
-  position: absolute;
-  inset: 0;
-  opacity: 0.14;
-  background-image:
-    linear-gradient(rgba(148, 190, 233, 0.16) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 190, 233, 0.16) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 82%);
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 82%);
-}
-
 /* Twinkling starfield */
 .hero-nova__stars {
   position: absolute;
@@ -6374,5 +6362,333 @@
 @media (prefers-reduced-motion: reduce) {
   .program-skeleton__block {
     animation: none;
+  }
+}
+
+/* ============================================
+   GLOBE NOTES — ANNOTATED FIGURE CALLOUTS
+   No chip, no box: large numerals pinned to
+   the corners of the globe with hairline
+   leader lines, plate-annotation style.
+   ============================================ */
+
+.home .hero__globe-notes {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.home .hero__globe-note {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  pointer-events: auto;
+  text-shadow: 0 1px 2px rgba(2, 10, 20, 0.45), 0 10px 28px rgba(2, 10, 20, 0.4);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: globeNoteIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.home .hero__globe-note--outcomes { top: 2px; left: 0; }
+.home .hero__globe-note--partners { top: 34px; right: 0; flex-direction: row-reverse; text-align: right; animation-delay: 0.18s; }
+.home .hero__globe-note--labs { bottom: 66px; right: 0; flex-direction: row-reverse; text-align: right; animation-delay: 0.36s; }
+
+.home .hero__globe-note-figure {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #f2f7fb;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.home .hero__globe-note-figure span {
+  font-size: 0.44em;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #7dd3fc;
+  margin-left: 2px;
+}
+
+.home .hero__globe-note-copy {
+  margin: 0;
+}
+
+.home .hero__globe-note-copy strong {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #dfe9f2;
+  line-height: 1.25;
+}
+
+.home .hero__globe-note-copy small {
+  display: block;
+  margin-top: 3px;
+  font-size: 9px;
+  letter-spacing: 0.03em;
+  color: #8ba3b8;
+  line-height: 1.35;
+}
+
+/* Hairline tethers: fade out as they reach the sphere.
+   --globe-sway (a sine of the globe's live rotation) makes
+   each line breathe with the planet — drag it and the
+   annotations lean with you. */
+.home .hero__globe-note-leader {
+  position: absolute;
+  width: 58px;
+  height: 1px;
+  pointer-events: none;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+}
+
+.home .hero__globe-note--outcomes .hero__globe-note-leader {
+  left: calc(100% - 10px);
+  top: 58%;
+  background: linear-gradient(90deg, rgba(148, 190, 233, 0.5), transparent);
+  transform: rotate(calc(24deg + var(--globe-sway, 0deg)));
+  transform-origin: 0 50%;
+}
+
+.home .hero__globe-note--partners .hero__globe-note-leader {
+  right: calc(100% - 10px);
+  top: 58%;
+  background: linear-gradient(270deg, rgba(148, 190, 233, 0.5), transparent);
+  transform: rotate(calc(-24deg - var(--globe-sway, 0deg)));
+  transform-origin: 100% 50%;
+}
+
+.home .hero__globe-note--labs .hero__globe-note-leader {
+  right: calc(100% - 10px);
+  top: 38%;
+  width: 46px;
+  background: linear-gradient(270deg, rgba(148, 190, 233, 0.5), transparent);
+  transform: rotate(calc(24deg + var(--globe-sway, 0deg)));
+  transform-origin: 100% 50%;
+}
+
+/* Hover: the callout leans into the globe and its tether extends */
+.home .hero__globe-note--outcomes:hover { transform: translateX(4px); }
+.home .hero__globe-note--partners:hover,
+.home .hero__globe-note--labs:hover { transform: translateX(-4px); }
+
+.home .hero__globe-note--outcomes:hover .hero__globe-note-leader {
+  width: 72px;
+  background: linear-gradient(90deg, rgba(125, 211, 252, 0.9), rgba(125, 211, 252, 0.1));
+}
+
+.home .hero__globe-note--partners:hover .hero__globe-note-leader {
+  width: 72px;
+  background: linear-gradient(270deg, rgba(125, 211, 252, 0.9), rgba(125, 211, 252, 0.1));
+}
+
+.home .hero__globe-note--labs:hover .hero__globe-note-leader {
+  width: 60px;
+  background: linear-gradient(270deg, rgba(125, 211, 252, 0.9), rgba(125, 211, 252, 0.1));
+}
+
+.home .hero__globe-note:hover .hero__globe-note-figure { color: #fff; }
+.home .hero__globe-note:hover .hero__globe-note-index { color: #7dd3fc; }
+
+/* Museum-plate index above each caption */
+.home .hero__globe-note-index {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(125, 211, 252, 0.6);
+  transition: color 0.3s ease;
+}
+
+@keyframes globeNoteIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Small screens: the callouts step out of the composition
+   and become a quiet stat row beneath the values line */
+@media (max-width: 700px) {
+  .home .hero__globe-notes {
+    position: static;
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 18px;
+    pointer-events: auto;
+  }
+
+  .home .hero__globe-note,
+  .home .hero__globe-note--partners,
+  .home .hero__globe-note--labs {
+    position: static;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    text-align: left;
+  }
+
+  .home .hero__globe-note-leader {
+    display: none;
+  }
+
+  .home .hero__globe-note--outcomes:hover,
+  .home .hero__globe-note--partners:hover,
+  .home .hero__globe-note--labs:hover {
+    transform: none;
+  }
+
+  .home .hero__globe-note-index {
+    margin-bottom: 2px;
+  }
+
+  .home .hero__globe-note-figure {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home .hero__globe-note {
+    animation: none;
+  }
+}
+
+
+
+
+/* ============================================
+   VALUES v2 — CHANNEL READOUT
+   Each value becomes a live signal channel: an
+   animated waveform in its accent color marches
+   beside the word, and the existing spotlight
+   makes the active channel surge. Hero panel
+   only — the CTA values line is untouched.
+   ============================================ */
+
+.home .hero__globe-panel .hero__globe-values-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+}
+
+.home .hero__globe-panel .hero__globe-values-wave {
+  width: 26px;
+  height: 8px;
+  flex: 0 0 auto;
+}
+
+.home .hero__globe-panel .hero__globe-values-wave path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-dasharray: 4 2.2;
+  filter: drop-shadow(0 0 3px currentColor);
+  animation: valuesWaveMarch 1.1s linear infinite;
+}
+
+/* Each channel marches at its own rate — the readout feels alive */
+.home .hero__globe-panel .hero__globe-values-word--sec .hero__globe-values-wave path {
+  animation-duration: 1.4s;
+}
+
+.home .hero__globe-panel .hero__globe-values-word--res .hero__globe-values-wave path {
+  animation-duration: 0.85s;
+}
+
+@keyframes valuesWaveMarch {
+  to { stroke-dashoffset: -6.2; }
+}
+
+@media (max-width: 560px) {
+  .home .hero__globe-panel .hero__globe-values-wave {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home .hero__globe-panel .hero__globe-values-wave path {
+    animation: none;
+  }
+}
+
+/* ============================================
+   NETWORK NAMES v2 — BARE BEACONS
+   No chip, no box: the sector labels become
+   pure type over a live hairline that pulses
+   in sync with its arc endpoint (3.2s cycle,
+   staggered to match the SVG pulses). Each
+   word tilts along its arc.
+   ============================================ */
+
+.home .hero__globe-network-name {
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  color: #eef6fc;
+  font-family: var(--font-heading);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-shadow: 0 1px 2px rgba(2, 10, 20, 0.55);
+}
+
+/* The dot becomes a pulsing hairline under the word */
+.home .hero__globe-network-name::before {
+  content: '';
+  width: 15px;
+  height: 1px;
+  border-radius: 0;
+  background: var(--sector-dot, #7dd3fc);
+  box-shadow: 0 0 7px var(--sector-dot, #7dd3fc);
+  transform-origin: 50% 50%;
+  animation: networkNamePulse 3.2s ease-in-out infinite;
+}
+
+.home .hero__globe-network-name--academia {
+  transform: rotate(-3deg);
+}
+
+.home .hero__globe-network-name--industry {
+  transform: rotate(3deg);
+}
+
+.home .hero__globe-network-name--industry::before {
+  animation-delay: 1s;
+}
+
+.home .hero__globe-network-name--government::before {
+  animation-delay: 2s;
+}
+
+.home .hero__globe-network-name--government {
+  transform: translateX(50%);
+}
+
+@keyframes networkNamePulse {
+  0%, 100% { transform: scaleX(0.35); opacity: 0.45; }
+  50% { transform: scaleX(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home .hero__globe-network-name::before {
+    animation: none;
+    transform: scaleX(1);
+    opacity: 0.9;
   }
 }
