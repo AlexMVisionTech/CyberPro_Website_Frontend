@@ -46,31 +46,6 @@ const HERO_AUDIENCES = [
   },
 ];
 
-function useTypewriter(text, speed = 42, startDelay = 350) {
-  const [typed, setTyped] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? text : ''
-  );
-
-  useEffect(() => {
-    if (typed === text) return;
-    let index = 0;
-    let interval;
-    const start = setTimeout(() => {
-      interval = setInterval(() => {
-        index += 1;
-        setTyped(text.slice(0, index));
-        if (index >= text.length) clearInterval(interval);
-      }, speed);
-    }, startDelay);
-    return () => {
-      clearTimeout(start);
-      if (interval) clearInterval(interval);
-    };
-  }, [text, speed, startDelay]);
-
-  return typed;
-}
-
 function eventTimestamp(event) {
   const match = event.date?.match(/[A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4}/);
   const timestamp = match ? Date.parse(match[0]) : NaN;
@@ -129,9 +104,9 @@ export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [activeAdvantage, setActiveAdvantage] = useState(1);
   const [audience, setAudience] = useState('individuals');
-  const [globeRotation, setGlobeRotation] = useState(0);
-  const globeRotationRef = useRef(0);
-  const globeDragX = useRef(null);
+  // The globe is fully self-driving — its physics, pulse traffic and drill
+  // story all live inside CobeGlobe. Home only forwards drag gestures.
+  const globeApi = useRef(null);
   const { programs, loading: programsLoading, error: programsError } = usePrograms();
   const { items: events } = useApiCollection('/events');
   const filtered = (activeTab === 'all' ? programs : programs.filter(p => p.cat === activeTab)).slice(0, 6);
@@ -156,37 +131,18 @@ export default function Home() {
     return () => clearInterval(timer);
   }, []);
 
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let frame;
-    let previousTime;
-    const animateGlobe = (time) => {
-      if (previousTime !== undefined) {
-        const elapsed = Math.min(time - previousTime, 48);
-        globeRotationRef.current = (globeRotationRef.current + elapsed * 0.006) % 360;
-        setGlobeRotation(globeRotationRef.current);
-      }
-      previousTime = time;
-      frame = requestAnimationFrame(animateGlobe);
-    };
-    frame = requestAnimationFrame(animateGlobe);
-    return () => cancelAnimationFrame(frame);
-  }, []);
-
   const dragGlobe = (event) => {
-    globeDragX.current = event.clientX;
     event.currentTarget.setPointerCapture(event.pointerId);
+    globeApi.current?.grab(event);
   };
 
   const moveGlobe = (event) => {
-    if (globeDragX.current !== null) {
-      globeRotationRef.current = (globeRotationRef.current + (event.clientX - globeDragX.current) * 0.35) % 360;
-      setGlobeRotation(globeRotationRef.current);
-      globeDragX.current = event.clientX;
-    }
+    globeApi.current?.dragTo(event);
   };
 
-  const releaseGlobe = () => { globeDragX.current = null; };
+  const releaseGlobe = () => {
+    globeApi.current?.release();
+  };
 
   // Join the Fig. 01-03 callouts to the logo with measured hairlines:
   // endpoints are read from the live DOM (note edges -> seal edge) and
@@ -221,7 +177,8 @@ export default function Home() {
         const dx = cx - ax;
         const dy = cy - ay;
         const distance = Math.hypot(dx, dy) || 1;
-        const seal = 24;
+        const brand = wrap.querySelector('.cobe-brand');
+        const seal = brand ? brand.getBoundingClientRect().width / 2 + 2 : 24;
         const ex = cx - (dx / distance) * seal;
         const ey = cy - (dy / distance) * seal;
         line.setAttribute('x1', ax.toFixed(1));
@@ -247,32 +204,13 @@ export default function Home() {
   const programTabs = [{ key: 'all', label: 'All Programs' }, ...programTiers.map(cat => ({ key: cat, label: CAT_LABELS[cat] }))];
 
   const activeAudience = HERO_AUDIENCES.find(a => a.key === audience) ?? HERO_AUDIENCES[0];
-  const eyebrowText = useTypewriter('ADMISSIONS OPEN · 2026 COHORTS');
 
   return (
     <div className="home">
       <section className="hero-nova" aria-label="Cyberpro Global introduction">
-        <div className="hero-nova__backdrop" aria-hidden="true">
-          <span className="hero-nova__photo" />
-          <span className="hero-nova__photo-veil" />
-          <span className="hero-nova__photo-glass" />
-          <span className="hero-nova__aurora hero-nova__aurora--crimson" />
-          <span className="hero-nova__aurora hero-nova__aurora--azure" />
-          <span className="hero-nova__aurora hero-nova__aurora--violet" />
-          <span className="hero-nova__stars">
-            <i /><i /><i /><i /><i /><i /><i /><i /><i /><i />
-          </span>
-          <span className="hero-nova__grain" />
-        </div>
-
         <div className="container hero-nova__layout">
           <div className="hero-nova__content">
-            <p className="hero-nova__eyebrow" aria-label="Admissions open · 2026 cohorts">
-              <span className="hero-nova__eyebrow-prompt" aria-hidden="true">&gt;</span>
-              <span className="hero-nova__eyebrow-dot" aria-hidden="true" />
-              <span className="hero-nova__eyebrow-text">{eyebrowText}</span>
-              <span className="hero-nova__eyebrow-cursor" aria-hidden="true" />
-            </p>
+            <p className="hero-nova__eyebrow">Admissions open · 2027 cohorts</p>
             <h1 className="hero-nova__title">
               Master cyber defense the way it&rsquo;s <span className="hero-nova__title-accent">actually fought.</span>
             </h1>
@@ -312,7 +250,7 @@ export default function Home() {
                 onPointerUp={releaseGlobe}
                 onPointerCancel={releaseGlobe}
               >
-                <CobeGlobe rotation={globeRotation} />
+                <CobeGlobe ref={globeApi} />
               </div>
               <span className="hero__globe-values-rule" aria-hidden="true" />
               <div className="hero__globe-values" aria-label="Technology, Security, Resilience">
