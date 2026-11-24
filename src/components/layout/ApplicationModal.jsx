@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import { X, ArrowRight, ArrowLeft, User, BookOpen, Settings2, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
 import usePrograms from '../../hooks/usePrograms';
@@ -346,7 +347,7 @@ export default function ApplicationModal({ isOpen, onClose, selectedProgram = ''
               <div className="form-row">
                 <div className="form-group">
                   <label className="form-label">Preferred Start Date</label>
-                  <input type="text" className="form-input" placeholder="e.g. November 2026" value={form.startDate} onChange={e => update('startDate', e.target.value)} />
+                  <input type="text" className="form-input" placeholder="e.g. November 2027" value={form.startDate} onChange={e => update('startDate', e.target.value)} />
                 </div>
                 <div className="form-group">
                   <label className="form-label">Experience Level *</label>
@@ -482,7 +483,7 @@ export default function ApplicationModal({ isOpen, onClose, selectedProgram = ''
           </div>
           <p className="modal-privacy">
             <ShieldCheck size={13} aria-hidden="true" />
-            Your details are stored securely and reviewed by the Cyberpro admissions team only.
+            Your details are stored securely and reviewed by the Cyberpro admissions team only. <Link to="/privacy" onClick={handleClose}>Read our Privacy Policy</Link>.
           </p>
             </>
           )}

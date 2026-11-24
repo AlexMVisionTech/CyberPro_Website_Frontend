@@ -828,3 +828,18 @@ select.form-input {
   .success-check__circle { stroke-dashoffset: 0; }
   .success-check__check { stroke-dashoffset: 0; }
 }
+
+/* The policy link inside the privacy note */
+.modal-privacy a {
+  color: rgba(7, 25, 51, 0.72);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(7, 25, 51, 0.24);
+  text-underline-offset: 2px;
+  transition: color 0.16s ease, text-decoration-color 0.16s ease;
+}
+
+.modal-privacy a:hover {
+  color: var(--crimson);
+  text-decoration-color: currentColor;
+}

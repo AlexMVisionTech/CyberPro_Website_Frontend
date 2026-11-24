@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/layout/Navbar.jsx';
 import Footer from './components/layout/Footer.jsx';
@@ -15,9 +15,12 @@ import Events from './pages/Events.jsx';
 import Blog from './pages/Blog.jsx';
 import About from './pages/About.jsx';
 import Contact from './pages/Contact.jsx';
+import Privacy from './pages/Privacy.jsx';
 import Admin from './pages/Admin.jsx';
 import { ModalProvider } from './hooks/useModal.jsx';
 import FloatingChat from './components/layout/FloatingChat.jsx';
+
+const GlobeDemo = lazy(() => import('./components/globe-demo'));
 
 function AppContent() {
   const location = useLocation();
@@ -39,8 +42,17 @@ function AppContent() {
           <Route path="/events" element={<Events />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/about" element={<About />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/admin" element={<Admin />} />
+          <Route
+            path="/globe"
+            element={
+              <Suspense fallback={null}>
+                <GlobeDemo />
+              </Suspense>
+            }
+          />
         </Routes>
       </main>
       {!isAdmin && <Footer />}

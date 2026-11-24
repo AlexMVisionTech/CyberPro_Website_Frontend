@@ -24,7 +24,7 @@ export default function Footer() {
                </div>
                <div className="footer__contact-item">
                  <Phone size={14} />
-                 <span>+254 700 123 456</span>
+                 <a href="tel:+254767000000" style={{ color: 'inherit', textDecoration: 'none' }}>0767-000-000</a>
                </div>
                <div className="footer__contact-item">
                  <Mail size={14} />
@@ -84,7 +84,7 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <p>&copy; {new Date().getFullYear()} Cyberpro Global. All rights reserved.</p>
-          <div className="footer__bottom-links"><Link to="/contact">Privacy & terms inquiries</Link></div>
+          <div className="footer__bottom-links"><Link to="/privacy">Privacy Policy</Link></div>
         </div>
       </div>
     </footer>
