@@ -88,35 +88,6 @@
   font-weight: 600;
 }
 
-.partners-stat {
-  display: flex;
-  align-items: flex-end;
-  gap: 13px;
-  padding-left: clamp(1.25rem, 2.5vw, 2rem);
-  border-left: 1px solid rgba(255, 255, 255, 0.16);
-  flex-shrink: 0;
-}
-
-.partners-stat__count {
-  font-family: var(--font-heading);
-  font-size: clamp(2.3rem, 4vw, 3.1rem);
-  font-weight: 700;
-  line-height: 0.92;
-  letter-spacing: -0.02em;
-  color: #fff;
-  font-variant-numeric: tabular-nums;
-}
-
-.partners-stat__label {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #92a9c4;
-  line-height: 1.5;
-  padding-bottom: 5px;
-}
-
 /* --- Marquee of white tiles --- */
 .partners-marquee-container {
   width: 100%;
@@ -191,13 +162,6 @@
     gap: 1.5rem;
   }
 
-  .partners-stat {
-    padding-left: 0;
-    border-left: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
-    padding-top: 1.1rem;
-  }
-
   .partners-line {
     max-width: 24ch;
   }
@@ -253,10 +217,6 @@
   line-height: 1.28;
 }
 
-.partners-stat__count {
-  font-size: clamp(1.9rem, 3vw, 2.4rem);
-}
-
 .partner-card {
   width: 184px;
   padding: 13px;
@@ -276,4 +236,25 @@
   .partner-logo-wrapper {
     height: 46px;
   }
+}
+
+/* ============================================
+   MARQUEE v2 — SEAMLESS TRANSPORT
+   Promote the strip to its own compositor layer
+   (translate3d + will-change) so the loop runs
+   on the GPU without main-thread stutter, and
+   all logos load eagerly so no tile pops in
+   mid-scroll. Loop math stays: one copy width
+   plus one gap = an invisible wrap.
+   ============================================ */
+
+.partners-marquee {
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: partners-marquee 36s linear infinite;
+}
+
+@keyframes partners-marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(calc(-50% - 9px), 0, 0); }
 }

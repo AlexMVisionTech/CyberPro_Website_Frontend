@@ -7555,3 +7555,26 @@
     justify-content: center;
   }
 }
+
+/* ============================================
+   HERO BACKDROP v3 — background.jpeg
+   Institutional photo behind the hero field,
+   carried under a navy scrim ramp so the
+   approved tone and text contrast hold: the
+   photo reads as texture in the field, never
+   as a competing image. Later wins.
+   ============================================ */
+
+.hero-nova {
+  background-color: var(--navy);
+  background-image:
+    linear-gradient(180deg,
+      rgba(10, 33, 64, 0.86) 0%,
+      rgba(8, 24, 49, 0.93) 42%,
+      rgba(6, 20, 42, 0.97) 74%,
+      var(--navy) 100%),
+    url('/images/background.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}

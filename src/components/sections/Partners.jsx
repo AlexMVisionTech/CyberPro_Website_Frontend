@@ -27,12 +27,6 @@ export default function Partners() {
                 <strong>industry partners</strong>.
               </h2>
             </div>
-            <div className="partners-stat">
-              <span className="partners-stat__count">{String(PARTNER_LOGOS.length).padStart(2, '0')}</span>
-              <span className="partners-stat__label">
-                Partner<br />institutions
-              </span>
-            </div>
           </header>
         </ScrollReveal>
 
@@ -40,7 +34,7 @@ export default function Partners() {
           {/* The marquee loops a duplicated list for the seamless scroll —
               hidden from assistive tech, since the section label already
               names the partners and each tile would otherwise repeat.
-              Looped copies load eagerly so no tile pops in mid-scroll. */}
+              All copies load eagerly so no tile pops in mid-scroll. */}
           <div className="partners-marquee-container" aria-hidden="true">
             <div className="partners-marquee">
               {[...PARTNER_LOGOS, ...PARTNER_LOGOS].map((partner, index) => (
@@ -50,7 +44,7 @@ export default function Partners() {
                       src={partner.src}
                       alt=""
                       className="partner-logo"
-                      loading={index < PARTNER_LOGOS.length ? 'lazy' : 'eager'}
+                      loading="eager"
                       decoding="async"
                     />
                   </div>
