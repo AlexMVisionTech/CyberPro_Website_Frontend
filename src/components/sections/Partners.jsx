@@ -13,31 +13,52 @@ const PARTNER_LOGOS = [
 
 export default function Partners() {
   return (
-    <section className="partners-section">
-      <div className="container">
+    <section className="partners-section" aria-label="Institutional partners">
+      <div className="partners-glow partners-glow--sky" aria-hidden="true" />
+      <div className="partners-glow partners-glow--crimson" aria-hidden="true" />
+
+      <div className="container partners-inner">
         <ScrollReveal>
-          <p className="partners-caption">
-            Trusted by leading universities, government agencies, and industry partners
-          </p>
+          <header className="partners-statement">
+            <div className="partners-statement__copy">
+              <p className="partners-kicker">Institutional trust</p>
+              <h2 className="partners-line">
+                Trusted by <strong>leading universities</strong>, <strong>government agencies</strong>, and{' '}
+                <strong>industry partners</strong>.
+              </h2>
+            </div>
+            <div className="partners-stat">
+              <span className="partners-stat__count">{String(PARTNER_LOGOS.length).padStart(2, '0')}</span>
+              <span className="partners-stat__label">
+                Partner<br />institutions
+              </span>
+            </div>
+          </header>
         </ScrollReveal>
 
-        <div className="partners-marquee-container">
-          <div className="partners-marquee">
-            {/* Double the array for seamless infinite scroll */}
-            {[...PARTNER_LOGOS, ...PARTNER_LOGOS].map((partner, index) => (
-              <div className="partner-card" key={index}>
-                <div className="partner-logo-wrapper">
-                  <img
-                    src={partner.src}
-                    alt={partner.alt}
-                    className="partner-logo"
-                    loading="lazy"
-                  />
+        <ScrollReveal delay={0.1}>
+          {/* The marquee loops a duplicated list for the seamless scroll —
+              hidden from assistive tech, since the section label already
+              names the partners and each tile would otherwise repeat.
+              Looped copies load eagerly so no tile pops in mid-scroll. */}
+          <div className="partners-marquee-container" aria-hidden="true">
+            <div className="partners-marquee">
+              {[...PARTNER_LOGOS, ...PARTNER_LOGOS].map((partner, index) => (
+                <div className="partner-card" key={index}>
+                  <div className="partner-logo-wrapper">
+                    <img
+                      src={partner.src}
+                      alt=""
+                      className="partner-logo"
+                      loading={index < PARTNER_LOGOS.length ? 'lazy' : 'eager'}
+                      decoding="async"
+                    />
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

@@ -3583,12 +3583,10 @@
 }
 
 .home .section-title,
-.home .program-card__title,
-.home .partners-title { color: var(--home-ink); }
+.home .program-card__title { color: var(--home-ink); }
 
 .home .section-subtitle,
-.home .program-card__desc,
-.home .partners-subtitle { color: var(--home-muted); }
+.home .program-card__desc { color: var(--home-muted); }
 
 .home .section-alt,
 .home .advantages-section,
@@ -3766,12 +3764,10 @@
 .home .audience-card:hover,
 .home .program-card:hover,
 .home .lab-card:hover,
-.home .partner-card:hover,
 .home .testimonial-card--active {
   border-color: var(--home-red-line);
 }
 
-.home .partners-section,
 .home .advantages-header,
 .home .labs-header,
 .home .impact-divider {
@@ -3803,14 +3799,12 @@
 .home .hero-feature-card__copy > span { font-family: var(--font-heading); }
 
 .home .section-title,
-.home .partners-title,
 .home .program-card__title,
 .home .testimonial-name {
   color: var(--home-type-strong);
 }
 
 .home .section-subtitle,
-.home .partners-subtitle,
 .home .program-card__desc,
 .home .testimonial-role,
 .home .testimonial-quote {
