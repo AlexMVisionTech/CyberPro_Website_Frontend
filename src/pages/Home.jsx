@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Server, ArrowRight, ChevronRight, Star, Building2, GraduationCap,
+  Server, ArrowRight, Star, Building2, GraduationCap,
   CalendarDays, ChevronLeft, Clock
 } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
@@ -20,6 +20,58 @@ const CAT_LABELS = {
 
 function programSlug(program) {
   return `/programs/${program.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}-${program.id}`;
+}
+
+// The home page surfaces a curated six rather than "the first six": two
+// picks per level with distinct imagery, chosen so the lineup reads as a
+// deliberate tour of the catalog (cloud, networks, threat intel, data
+// privacy, red team, blue team).
+const FEATURED_TITLES = [
+  'Cloud Computing & Security',
+  'Security Essentials: Networks and Endpoints',
+  'Cyber Threat Intelligence and Analysis',
+  'Data Security and Privacy in Business Operations',
+  'Advanced Ethical Hacking & Penetration Testing',
+  'Advanced Security Operations & Threat Hunting',
+];
+
+const normalizeTitle = value => (value || '')
+  .toLowerCase()
+  .replace(/&/g, ' and ')
+  .replace(/[^a-z0-9]+/g, ' ')
+  .trim();
+
+// Deterministic featured lineup that works for the demo catalog and any
+// API-sourced catalog: preferred titles first, then a tier-balanced
+// backfill so six programs always render when six exist.
+function selectFeatured(programs) {
+  const featured = [];
+  const seen = new Set();
+  const mark = prog => {
+    const key = prog?.id ?? prog?.title;
+    if (prog && key != null && !seen.has(key)) {
+      seen.add(key);
+      featured.push(prog);
+    }
+  };
+  for (const title of FEATURED_TITLES) {
+    const want = normalizeTitle(title);
+    mark(programs.find(p => normalizeTitle(p.title).startsWith(want)));
+  }
+  const tiers = ['foundation', 'intermediate', 'advanced', 'expert'];
+  while (featured.length < 6) {
+    const before = featured.length;
+    for (const tier of tiers) {
+      mark(programs.find(p => !seen.has(p.id ?? p.title)
+        && (p.cat === tier || normalizeTitle(p.lvl) === tier)));
+      if (featured.length >= 6) break;
+    }
+    if (featured.length === before) {
+      mark(programs.find(p => !seen.has(p.id ?? p.title)));
+      if (featured.length === before) break;
+    }
+  }
+  return featured.slice(0, 6);
 }
 
 const HERO_AUDIENCES = [
@@ -100,7 +152,6 @@ const TESTIMONIALS = [
 
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState('all');
   const [currentSlide, setCurrentSlide] = useState(0);
   const [activeAdvantage, setActiveAdvantage] = useState(1);
   const [audience, setAudience] = useState('individuals');
@@ -109,7 +160,7 @@ export default function Home() {
   const globeApi = useRef(null);
   const { programs, loading: programsLoading, error: programsError } = usePrograms();
   const { items: events } = useApiCollection('/events');
-  const filtered = (activeTab === 'all' ? programs : programs.filter(p => p.cat === activeTab)).slice(0, 6);
+  const featuredPrograms = selectFeatured(programs);
   // The featured event comes straight from the admin-managed collection:
   // the nearest upcoming event, otherwise the first published event.
   const featuredEvent = [...events].filter(event => eventTimestamp(event) >= Date.now()).sort((a, b) => eventTimestamp(a) - eventTimestamp(b))[0]
@@ -200,9 +251,6 @@ export default function Home() {
   }, []);
 
   const featuredProgramSlug = featuredProgram ? programSlug(featuredProgram) : '/programs';
-  const programTiers = ['foundation', 'intermediate', 'advanced', 'expert'].filter(cat => programs.some(p => p.cat === cat));
-  const programTabs = [{ key: 'all', label: 'All Programs' }, ...programTiers.map(cat => ({ key: cat, label: CAT_LABELS[cat] }))];
-
   const activeAudience = HERO_AUDIENCES.find(a => a.key === audience) ?? HERO_AUDIENCES[0];
 
   return (
@@ -333,74 +381,81 @@ export default function Home() {
       </section>
       <Partners />
 
-      <section className="section">
+      <section className="section featured-section" aria-labelledby="featured-programs-title">
         <div className="container">
           <ScrollReveal>
-            <div style={{ textAlign: 'center' }}>
-              <span className="section-label">Professional learning</span>
-              <h2 className="section-title">Build capability for what comes next.</h2>
-              <p className="section-subtitle">Practical, certification-aligned programs in cybersecurity, cloud, AI, and digital governance — from first skills to specialist practice.</p>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal delay={0.1}>
-            <div className="flex-center" style={{ marginBottom: '32px' }}>
-              <div className="tabs" role="group" aria-label="Program levels">
-                {programTabs.map(tab => (
-                  <button
-                    key={tab.key}
-                    className={`tab-btn ${activeTab === tab.key ? 'active' : ''}`}
-                    onClick={() => setActiveTab(tab.key)}
-                    aria-pressed={activeTab === tab.key}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
+            <header className="featured-head">
+              <div className="featured-head__intro">
+                <span className="section-label">Professional learning</span>
+                <h2 className="section-title featured-head__title" id="featured-programs-title">
+                  Build capability for what comes next.
+                </h2>
               </div>
-            </div>
+              <div className="featured-head__aside">
+                <p className="featured-head__sub">
+                  Six flagship programs hand-picked from a catalog of {programs.length} — from first
+                  principles to specialist operations, every one taught hands-on.
+                </p>
+                <Link to="/programs" className="featured-head__link">
+                  Browse the full catalog <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
+            </header>
           </ScrollReveal>
 
-          <div className="grid grid-3">
-            {programsLoading && [0, 1, 2].map(i => (
-              <div className="program-card program-card--skeleton" key={`skeleton-${i}`}>
-                <div className="program-card__image program-skeleton__block" />
-                <div className="program-card__body">
-                  <div className="program-skeleton__block program-skeleton__block--title" />
-                  <div className="program-skeleton__block program-skeleton__block--text" />
-                  <div className="program-skeleton__block program-skeleton__block--text program-skeleton__block--short" />
+          <div className="featured-grid">
+            {programsLoading && Array.from({ length: 6 }).map((_, i) => (
+              <div className="featured-grid__slot" key={`skeleton-${i}`} aria-hidden="true">
+                <div className="feat-card feat-card--skeleton">
+                  <div className="feat-card__media feat-skeleton" />
+                  <div className="feat-card__body">
+                    <div className="feat-skeleton feat-skeleton--title" />
+                    <div className="feat-skeleton feat-skeleton--text" />
+                    <div className="feat-skeleton feat-skeleton--meta" />
+                  </div>
                 </div>
               </div>
             ))}
-            {programsError && <p role="alert">{programsError}</p>}
-            {!programsLoading && !programsError && filtered.length === 0 && (
-              <p className="programs-empty">No programs published in this level yet — explore another tier.</p>
+            {!programsLoading && featuredPrograms.length === 0 && (
+              <p className="featured-empty" role={programsError ? 'alert' : undefined}>
+                {programsError || 'Programs are being published right now — the full catalog will be back shortly.'}
+              </p>
             )}
-            {filtered.map((prog, i) => (
-              <ScrollReveal key={i} delay={i * 0.06}>
-                <div className="program-card">
-                  <div className="program-card__image">
-                    <img src={prog.img} alt={prog.title} loading="lazy" />
-                    <span className="program-card__category">{CAT_LABELS[prog.cat]}</span>
+            {!programsLoading && featuredPrograms.map((prog, i) => (
+              <ScrollReveal key={programSlug(prog)} delay={0.05 + i * 0.05} className="featured-grid__slot">
+                <article className="feat-card" data-tier={prog.cat || ''}>
+                  <div className="feat-card__media">
+                    <img src={prog.img} alt="" loading="lazy" />
+                    <span className="feat-card__tier">{CAT_LABELS[prog.cat] || prog.lvl}</span>
+                    <span className="feat-card__index">{String(i + 1).padStart(2, '0')}</span>
+                    {prog.certs && <span className="feat-card__cert">Certificate · {prog.certs}</span>}
                   </div>
-                  <div className="program-card__body">
-                    <h3 className="program-card__title"><Link to={programSlug(prog)}>{prog.title}</Link></h3>
-                    <p className="program-card__desc">{prog.desc}</p>
-                    <div className="program-card__meta">
-                      <span className="program-card__dur"><Clock size={13} aria-hidden="true" />{prog.dur}</span>
-                      <span className="badge badge-crimson">{prog.fee}</span>
+                  <div className="feat-card__body">
+                    <h3 className="feat-card__title"><Link to={programSlug(prog)}>{prog.title}</Link></h3>
+                    <p className="feat-card__desc">{prog.desc}</p>
+                    <div className="feat-card__meta">
+                      <span className="feat-card__stats">
+                        <Clock size={13} aria-hidden="true" />{prog.dur}
+                        <i className="feat-card__dot" aria-hidden="true" />
+                        {prog.fee}
+                      </span>
+                      <Link to={programSlug(prog)} className="feat-card__cta">
+                        View program <ArrowRight size={14} aria-hidden="true" />
+                      </Link>
                     </div>
-                    <Link to={programSlug(prog)} className="card-link">
-                      View Details <ChevronRight size={16} />
-                    </Link>
                   </div>
-                </div>
+                </article>
               </ScrollReveal>
             ))}
           </div>
 
-          <ScrollReveal delay={0.2}>
-            <div style={{ textAlign: 'center', marginTop: '36px' }}>
-              <Link to="/programs" className="btn btn-outline btn-lg">View All {programs.length} Programs <ArrowRight size={18} /></Link>
+          <ScrollReveal delay={0.15}>
+            <div className="featured-foot">
+              <p className="featured-foot__note">
+                <GraduationCap size={16} aria-hidden="true" />
+                Every program maps to industry certification tracks and is taught by practicing security engineers.
+              </p>
+              <Link to="/programs" className="btn btn-outline">View All {programs.length} Programs <ArrowRight size={16} /></Link>
             </div>
           </ScrollReveal>
         </div>
