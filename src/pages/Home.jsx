@@ -138,7 +138,7 @@ function StatItem({ target, suffix, label }) {
   const [count, ref] = useCounter(target);
   return (
     <div className="stat-item" ref={ref}>
-      <div className="stat-number">{count}{suffix}</div>
+      <div className="stat-number">{count.toLocaleString('en-US')}{suffix}</div>
       <div className="stat-label">{label}</div>
     </div>
   );
@@ -155,6 +155,7 @@ export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [activeAdvantage, setActiveAdvantage] = useState(1);
   const [audience, setAudience] = useState('individuals');
+  const [slidePaused, setSlidePaused] = useState(false);
   // The globe is fully self-driving — its physics, pulse traffic and drill
   // story all live inside CobeGlobe. Home only forwards drag gestures.
   const globeApi = useRef(null);
@@ -176,11 +177,12 @@ export default function Home() {
   })();
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (slidePaused) return undefined;
     const timer = setInterval(() => {
       setCurrentSlide(s => (s + 1) % TESTIMONIALS.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, []);
+  }, [slidePaused]);
 
   const dragGlobe = (event) => {
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -566,13 +568,18 @@ export default function Home() {
                   <div className="lab-card__header">
                     <span className="lab-card__tag">{lab.tag}</span>
                   </div>
-                  <div className="lab-card__terminal">
+                  <div className="lab-card__terminal" aria-hidden="true">
                     <div className="lab-card__terminal-line"><span className="lab-term-green">$</span> initializing sandbox...</div>
                     <div className="lab-card__terminal-line"><span className="lab-term-blue">→</span> environment ready</div>
-                    <div className="lab-card__terminal-line"><span className="lab-term-yellow">⚡</span> awaiting input_</div>
+                    <div className="lab-card__terminal-line"><span className="lab-term-yellow">»</span> awaiting input_</div>
                   </div>
                   <h3 className="lab-card__title">{lab.title}</h3>
                   <p className="lab-card__desc">{lab.desc}</p>
+                  <div className="lab-card__footer">
+                    <Link to="/cyber-labs" className="lab-card__cta">
+                      Open lab <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
               </ScrollReveal>
             ))}
@@ -583,14 +590,27 @@ export default function Home() {
       <section className="section section-alt success-section">
         <div className="container">
           <ScrollReveal>
-            <div style={{ textAlign: 'center' }}>
-              <span className="section-label">People and outcomes</span>
-              <h2 className="section-title">Skills that make a difference.</h2>
-              <p className="section-subtitle">Hear from professionals who have grown their capabilities with Cyberpro.</p>
-            </div>
+            <header className="featured-head featured-head--tight">
+              <div className="featured-head__intro">
+                <span className="section-label">People and outcomes</span>
+                <h2 className="section-title featured-head__title">Skills that make a difference.</h2>
+              </div>
+              <div className="featured-head__aside">
+                <p className="featured-head__sub">
+                  Hear from professionals who have grown their capabilities with Cyberpro — from first
+                  certificate to specialist practice.
+                </p>
+              </div>
+            </header>
           </ScrollReveal>
           <ScrollReveal delay={0.15}>
-            <div className="testimonial-container">
+            <div
+              className="testimonial-container"
+              onMouseEnter={() => setSlidePaused(true)}
+              onMouseLeave={() => setSlidePaused(false)}
+              onFocusCapture={() => setSlidePaused(true)}
+              onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setSlidePaused(false); }}
+            >
               {TESTIMONIALS.map((t, i) => (
                 <div className={`testimonial-card ${i === currentSlide ? 'testimonial-card--active' : ''}`} key={i}>
                   <div className="testimonial-header">
@@ -600,16 +620,20 @@ export default function Home() {
                       <div className="testimonial-role">{t.role}</div>
                     </div>
                   </div>
-                  <div className="testimonial-stars">
-                    {[...Array(5)].map((_, j) => <Star key={j} size={16} fill="#f4b63f" color="#f4b63f" />)}
+                  <div className="testimonial-stars" aria-label="Rated 5 out of 5">
+                    {[...Array(5)].map((_, j) => <Star key={j} size={13} fill="#f4b63f" color="#f4b63f" />)}
                   </div>
-                  <p className="testimonial-quote">"{t.quote}"</p>
+                  <p className="testimonial-quote">&ldquo;{t.quote}&rdquo;</p>
                 </div>
               ))}
             </div>
           </ScrollReveal>
           <ScrollReveal delay={0.2}>
-            <div className="testimonial-controls">
+            <div
+              className="testimonial-controls"
+              onMouseEnter={() => setSlidePaused(true)}
+              onMouseLeave={() => setSlidePaused(false)}
+            >
               <button className="testimonial-arrow" aria-label="Previous testimonial" onClick={() => setCurrentSlide(s => (s - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)}><ChevronLeft size={18} /></button>
               <div className="testimonial-dots">
               {TESTIMONIALS.map((_, i) => (

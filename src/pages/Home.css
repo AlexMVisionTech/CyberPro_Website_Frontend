@@ -6930,3 +6930,61 @@
     animation: none;
   }
 }
+
+/* ============================================
+   HOME PROFESSIONAL POLISH — shared refinements
+   ============================================ */
+
+/* Split headers: a tighter variant for sections whose content
+   carries its own rhythm (testimonials under the split header) */
+.featured-head--tight {
+  margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+/* Impact numerals: tabular figures so "1,500+" settles cleanly */
+.impact-bar .stat-number {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
+}
+
+/* Testimonials: quieter star row — proof, not decoration */
+.testimonial-stars {
+  gap: 3px;
+  margin-bottom: 14px;
+}
+
+/* Lab cards: a proper affordance per card, matching the
+   featured-program meta furniture (hairline + micro-CTA) */
+.lab-card__footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(125, 211, 252, 0.16);
+  display: flex;
+  align-items: center;
+}
+
+.lab-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.lab-card__cta svg {
+  transition: transform 0.25s ease;
+}
+
+.lab-card:hover .lab-card__cta {
+  color: #ff6b7a;
+}
+
+.lab-card:hover .lab-card__cta svg {
+  transform: translateX(3px);
+}
