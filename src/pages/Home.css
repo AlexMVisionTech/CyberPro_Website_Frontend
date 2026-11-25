@@ -6100,15 +6100,6 @@
 .home .hero__globe-note--partners { top: 34px; right: 0; flex-direction: row-reverse; text-align: right; animation-delay: 0.18s; }
 .home .hero__globe-note--labs { bottom: 66px; right: 0; flex-direction: row-reverse; text-align: right; animation-delay: 0.36s; }
 
-/* Measured tethers: lines from each note's edge to the logo seal,
-    endpoints set from the live DOM in Home.jsx */
-.home .hero__globe-notes-links {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
-  pointer-events: none;
-}
-
 .home .hero__globe-note-figure {
   margin: 0;
   font-family: var(--font-heading);
@@ -6182,10 +6173,6 @@
   .home .hero__globe-note--partners:hover,
   .home .hero__globe-note--labs:hover {
     transform: none;
-  }
-
-  .home .hero__globe-notes-links {
-    display: none;
   }
 
   .home .hero__globe-note-figure {
@@ -7260,4 +7247,20 @@
   .hero-nova__fcursor {
     opacity: 1;
   }
+}
+
+/* ============================================
+   HERO ATMOSPHERE — the hero's backdrop stays
+   the clean navy gradient (no grid, no glows,
+   no tinting on request). What remains is the
+   container for the pre-existing film grain,
+   which adds texture at 5% opacity without
+   changing any color. Pointer-transparent.
+   ============================================ */
+
+.hero-nova__atmos {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
 }
