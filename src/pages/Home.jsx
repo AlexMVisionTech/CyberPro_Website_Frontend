@@ -211,6 +211,61 @@ export default function Home() {
     globeApi.current?.release();
   };
 
+  // Join the Fig. 01-03 callouts to the logo with measured hairlines:
+  // endpoints are read from the live DOM (note edges -> seal edge) and
+  // recomputed on resize, so the tethers always land on the logo.
+  const noteEls = useRef([]);
+  const notesLinksRef = useRef(null);
+  const globeWrapRef = useRef(null);
+
+  useEffect(() => {
+    const svg = notesLinksRef.current;
+    const wrap = globeWrapRef.current;
+    if (!svg || !wrap) return;
+    const lines = Array.from(svg.querySelectorAll('line'));
+    const gradients = Array.from(svg.querySelectorAll('linearGradient'));
+
+    const layout = () => {
+      const box = svg.parentElement.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+      svg.setAttribute('width', box.width);
+      svg.setAttribute('height', box.height);
+      const wrapRect = wrap.getBoundingClientRect();
+      const cx = wrapRect.left - box.left + wrapRect.width / 2;
+      const cy = wrapRect.top - box.top + wrapRect.height / 2;
+      noteEls.current.forEach((note, index) => {
+        const line = lines[index];
+        const gradient = gradients[index];
+        if (!note || !line) return;
+        const rect = note.getBoundingClientRect();
+        const ax = index === 0 ? rect.right - box.left : rect.left - box.left;
+        const ay = rect.top - box.top + rect.height / 2;
+        // Stop at the seal's edge so the line joins the logo cleanly
+        const dx = cx - ax;
+        const dy = cy - ay;
+        const distance = Math.hypot(dx, dy) || 1;
+        const brand = wrap.querySelector('.cobe-brand');
+        const seal = brand ? brand.getBoundingClientRect().width / 2 + 2 : 24;
+        const ex = cx - (dx / distance) * seal;
+        const ey = cy - (dy / distance) * seal;
+        line.setAttribute('x1', ax.toFixed(1));
+        line.setAttribute('y1', ay.toFixed(1));
+        line.setAttribute('x2', ex.toFixed(1));
+        line.setAttribute('y2', ey.toFixed(1));
+        if (gradient) {
+          gradient.setAttribute('x1', ax.toFixed(1));
+          gradient.setAttribute('y1', ay.toFixed(1));
+          gradient.setAttribute('x2', ex.toFixed(1));
+          gradient.setAttribute('y2', ey.toFixed(1));
+        }
+      });
+    };
+
+    layout();
+    window.addEventListener('resize', layout);
+    return () => window.removeEventListener('resize', layout);
+  }, []);
+
   const featuredProgramSlug = featuredProgram ? programSlug(featuredProgram) : '/programs';
   const activeAudience = HERO_AUDIENCES.find(a => a.key === audience) ?? HERO_AUDIENCES[0];
 
@@ -256,6 +311,7 @@ export default function Home() {
             <div className="hero__globe-panel">
               <div
                 className="hero__globe-wrap"
+                ref={globeWrapRef}
                 onPointerDown={dragGlobe}
                 onPointerMove={moveGlobe}
                 onPointerUp={releaseGlobe}
@@ -272,15 +328,28 @@ export default function Home() {
                 <span className="hero__globe-values-word hero__globe-values-word--res">Resilience</span>
               </div>
               <div className="hero__globe-notes" aria-label="Cyberpro Global at a glance">
-                <div className="hero__globe-note hero__globe-note--outcomes">
+                <svg className="hero__globe-notes-links" aria-hidden="true" ref={notesLinksRef}>
+                  <defs>
+                    {[0, 1, 2].map(index => (
+                      <linearGradient key={index} id={`fig-link-${index}`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="0">
+                        <stop offset="0" stopColor="rgba(148, 190, 233, 0.6)" />
+                        <stop offset="1" stopColor="rgba(148, 190, 233, 0.14)" />
+                      </linearGradient>
+                    ))}
+                  </defs>
+                  {[0, 1, 2].map(index => (
+                    <line key={index} x1="0" y1="0" x2="0" y2="0" stroke={`url(#fig-link-${index})`} strokeWidth="1" strokeLinecap="round" />
+                  ))}
+                </svg>
+                <div className="hero__globe-note hero__globe-note--outcomes" ref={el => { noteEls.current[0] = el; }}>
                   <p className="hero__globe-note-figure"><b>94</b><span>%</span></p>
                   <p className="hero__globe-note-copy"><strong>Alumni employment</strong><small>Working in the field after graduation</small></p>
                 </div>
-                <div className="hero__globe-note hero__globe-note--partners">
+                <div className="hero__globe-note hero__globe-note--partners" ref={el => { noteEls.current[1] = el; }}>
                   <p className="hero__globe-note-figure"><b>45</b><span>+</span></p>
                   <p className="hero__globe-note-copy"><strong>Partner organizations</strong><small>Employers, universities &amp; governments</small></p>
                 </div>
-                <div className="hero__globe-note hero__globe-note--labs">
+                <div className="hero__globe-note hero__globe-note--labs" ref={el => { noteEls.current[2] = el; }}>
                   <p className="hero__globe-note-figure"><b>24</b><span>/7</span></p>
                   <p className="hero__globe-note-copy"><strong>Live-fire labs</strong><small>The cyber range never closes</small></p>
                 </div>

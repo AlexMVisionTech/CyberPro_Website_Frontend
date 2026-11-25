@@ -6100,6 +6100,15 @@
 .home .hero__globe-note--partners { top: 34px; right: 0; flex-direction: row-reverse; text-align: right; animation-delay: 0.18s; }
 .home .hero__globe-note--labs { bottom: 66px; right: 0; flex-direction: row-reverse; text-align: right; animation-delay: 0.36s; }
 
+/* Measured tethers: lines from each note's edge to the logo seal,
+    endpoints set from the live DOM in Home.jsx */
+.home .hero__globe-notes-links {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
 .home .hero__globe-note-figure {
   margin: 0;
   font-family: var(--font-heading);
@@ -6173,6 +6182,10 @@
   .home .hero__globe-note--partners:hover,
   .home .hero__globe-note--labs:hover {
     transform: none;
+  }
+
+  .home .hero__globe-notes-links {
+    display: none;
   }
 
   .home .hero__globe-note-figure {
