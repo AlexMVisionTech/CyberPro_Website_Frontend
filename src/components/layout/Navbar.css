@@ -728,3 +728,141 @@
   padding: 10px 13px;
   font-size: 12px;
 }
+
+/* ============================================
+   NAVBAR v6 — COMMAND BAR
+   Sized-up, boardroom-grade navigation: a taller
+   band with a larger seal, larger type, a real
+   CTA, and correspondingly generous mega-menu
+   panels. The scrolled state keeps a milder
+   shrink so the bar still tightens on scroll.
+   Later rules win by source order.
+   ============================================ */
+
+/* Bar scale */
+.navbar {
+  padding: 20px 0;
+}
+
+.navbar--scrolled {
+  padding: 15px 0;
+}
+
+/* Seal */
+.navbar__logo {
+  height: 56px;
+}
+
+.navbar--scrolled .navbar__logo {
+  height: 46px;
+}
+
+/* Primary links: larger type in a wider lane */
+.navbar__links {
+  gap: 4px;
+}
+
+.navbar__link {
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.navbar__link::after {
+  left: 14px;
+  right: 14px;
+  height: 2px;
+}
+
+/* CTA: a true button, not a small chip */
+.navbar__actions {
+  gap: 12px;
+}
+
+.navbar__actions .navbar__cta {
+  padding: 11px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.navbar__actions .navbar__toggle {
+  padding: 12px;
+}
+
+/* Mega menu v6: roomier panels proportioned to the band */
+.navbar__dropdown-menu {
+  width: 344px;
+}
+
+.navbar__dropdown-intro {
+  padding: 17px 19px 15px;
+}
+
+.navbar__dropdown-eyebrow {
+  font-size: 11px;
+}
+
+.navbar__dropdown-intro p {
+  font-size: 12.5px;
+}
+
+.navbar__dropdown-items {
+  padding: 9px;
+  gap: 2px;
+}
+
+.navbar__dropdown-link {
+  padding: 12px 13px;
+}
+
+.navbar__dropdown-link small {
+  font-size: 12px;
+}
+
+.navbar__dropdown-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+}
+
+.navbar__dropdown-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.navbar__dropdown-action {
+  margin: 7px 9px 9px;
+  padding: 12px 15px;
+  font-size: 13px;
+}
+
+/* Width ladders: keep the band balanced as the
+   viewport narrows */
+@media (max-width: 1200px) {
+  .navbar__logo {
+    height: 52px;
+  }
+
+  .navbar--scrolled .navbar__logo {
+    height: 44px;
+  }
+}
+
+@media (max-width: 560px) {
+  .navbar {
+    padding: 16px 0;
+  }
+
+  .navbar--scrolled {
+    padding: 13px 0;
+  }
+
+  .navbar__logo {
+    height: 48px;
+  }
+
+  .navbar--scrolled .navbar__logo {
+    height: 42px;
+  }
+}
