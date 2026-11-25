@@ -156,6 +156,9 @@ export default function Home() {
   const [activeAdvantage, setActiveAdvantage] = useState(1);
   const [audience, setAudience] = useState('individuals');
   const [slidePaused, setSlidePaused] = useState(false);
+  // Heartbeat for the event beacon's countdown chip — a slow tick is
+  // enough because the readout only shows minutes.
+  const [now, setNow] = useState(Date.now());
   // The globe is fully self-driving — its physics, pulse traffic and drill
   // story all live inside CobeGlobe. Home only forwards drag gestures.
   const globeApi = useRef(null);
@@ -168,13 +171,24 @@ export default function Home() {
     || events[0];
   const featuredProgram = programs[0];
   const featuredEventImage = featuredEvent?.img;
-  const featuredEventDays = (() => {
-    if (!featuredEvent) return null;
-    const ts = eventTimestamp(featuredEvent);
-    if (ts === Number.MAX_SAFE_INTEGER) return null;
-    const days = Math.ceil((ts - Date.now()) / 86400000);
-    return days > 0 ? days : null;
+  // Countdown chip on the event beacon: a live T-minus readout of days,
+  // hours and minutes, refreshed on the half-minute heartbeat above.
+  const featuredEventTs = featuredEvent && eventTimestamp(featuredEvent) !== Number.MAX_SAFE_INTEGER
+    ? eventTimestamp(featuredEvent)
+    : null;
+  const fcount = (() => {
+    if (!featuredEventTs || featuredEventTs <= now) return null;
+    const diff = featuredEventTs - now;
+    return {
+      d: Math.floor(diff / 86400000),
+      h: String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0'),
+      m: String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0'),
+    };
   })();
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 30000);
+    return () => clearInterval(timer);
+  }, []);
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (slidePaused) return undefined;
@@ -344,20 +358,27 @@ export default function Home() {
         <div className="container">
           <div className="hero-nova__featured" aria-label="Featured at Cyberpro">
             <Link to="/events" className="hero-nova__fcard hero-nova__fcard--event">
-              <span className="hero-nova__fcard-thumb">
+              <span className="hero-nova__fcard-sweep" aria-hidden="true" />
+              <span className={`hero-nova__fcard-thumb${featuredEventImage ? ' hero-nova__fcard-thumb--photo' : ' hero-nova__fcard-thumb--icon'}`}>
                 {featuredEventImage
                   ? <img src={featuredEventImage} alt="" loading="lazy" />
                   : <CalendarDays size={20} aria-hidden="true" />}
               </span>
               <span className="hero-nova__fcard-copy">
-                <span className="hero-nova__fcard-status"><i aria-hidden="true" />EVENT{featuredEventDays ? ` · T-${featuredEventDays} DAYS` : ' · REGISTRATION OPEN'}</span>
+                <span className="hero-nova__fcard-status">
+                  <i aria-hidden="true" />
+                  {fcount
+                    ? <>EVENT · <span className="hero-nova__fcount">T-{fcount.d}D {fcount.h}H {fcount.m}M</span></>
+                    : 'EVENT · REGISTRATION OPEN'}
+                </span>
                 <strong>{featuredEvent?.title || 'Events & community'}</strong>
                 <span>{[featuredEvent?.date, featuredEvent?.type || 'Workshops, webinars and meetups'].filter(Boolean).join(' · ')}</span>
               </span>
-              <ArrowRight size={16} className="hero-nova__fcard-arrow" aria-hidden="true" />
+              <span className="hero-nova__fcard-cta"><ArrowRight size={15} className="hero-nova__fcard-arrow" aria-hidden="true" /></span>
             </Link>
             <Link to={featuredProgramSlug} className="hero-nova__fcard hero-nova__fcard--course">
-              <span className="hero-nova__fcard-thumb">
+              <span className="hero-nova__fcard-sweep" aria-hidden="true" />
+              <span className={`hero-nova__fcard-thumb${featuredProgram?.img ? ' hero-nova__fcard-thumb--photo' : ' hero-nova__fcard-thumb--icon'}`}>
                 {featuredProgram?.img
                   ? <img src={featuredProgram.img} alt="" loading="lazy" />
                   : <GraduationCap size={20} aria-hidden="true" />}
@@ -367,16 +388,17 @@ export default function Home() {
                 <strong>{featuredProgram?.title || (programsLoading ? 'Loading programs…' : 'Professional learning')}</strong>
                 <span>{featuredProgram?.dur || 'Practical, career-focused pathways'}</span>
               </span>
-              <ArrowRight size={16} className="hero-nova__fcard-arrow" aria-hidden="true" />
+              <span className="hero-nova__fcard-cta"><ArrowRight size={15} className="hero-nova__fcard-arrow" aria-hidden="true" /></span>
             </Link>
             <Link to="/cyber-labs" className="hero-nova__fcard hero-nova__fcard--lab">
+              <span className="hero-nova__fcard-sweep" aria-hidden="true" />
               <span className="hero-nova__fcard-thumb hero-nova__fcard-thumb--icon"><Server size={20} aria-hidden="true" /></span>
               <span className="hero-nova__fcard-copy">
                 <span className="hero-nova__fcard-status"><i aria-hidden="true" />LAB · ALWAYS-ON</span>
                 <strong>Virtual Cyber Labs</strong>
-                <span>Practice in guided sandboxes</span>
+                <span>Practice in guided sandboxes<i className="hero-nova__fcursor" aria-hidden="true" /></span>
               </span>
-              <ArrowRight size={16} className="hero-nova__fcard-arrow" aria-hidden="true" />
+              <span className="hero-nova__fcard-cta"><ArrowRight size={15} className="hero-nova__fcard-arrow" aria-hidden="true" /></span>
             </Link>
           </div>
         </div>

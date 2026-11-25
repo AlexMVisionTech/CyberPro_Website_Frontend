@@ -7070,3 +7070,194 @@
 .lab-card:hover .lab-card__cta svg {
   transform: translateX(3px);
 }
+
+/* ============================================
+   HERO BEACONS v2 — SIGNAL CARDS
+   The three cards under the hero become live
+   instruments. Each carries its own accent
+   sampled from the globe's network palette
+   (crimson for events, azure for programs,
+   violet for labs), wears HUD corner brackets,
+   gets a glossy one-pass glare on hover, and
+   ends in a chip-wrapped arrow. Photo thumbs
+   turn into accent duotones so the set reads
+   as one instrument family. Later wins.
+   ============================================ */
+
+.hero-nova__fcard--event  { --fcard-accent: #ff8291; }
+.hero-nova__fcard--course { --fcard-accent: #7dd3fc; }
+.hero-nova__fcard--lab    { --fcard-accent: #b9a3ff; }
+
+/* Contain the hover glare; soften the earlier 14px radius */
+.hero-nova__fcard {
+  border-radius: 16px;
+}
+
+.hero-nova__fcard {
+  overflow: hidden;
+}
+
+/* HUD corner brackets — the instrument signature */
+.hero-nova__fcard::before,
+.hero-nova__fcard::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.hero-nova__fcard::before {
+  top: 6px;
+  left: 6px;
+  border-top: 1px solid color-mix(in srgb, var(--fcard-accent) 70%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--fcard-accent) 70%, transparent);
+  border-top-left-radius: 3px;
+}
+
+.hero-nova__fcard::after {
+  right: 6px;
+  bottom: 6px;
+  border-right: 1px solid color-mix(in srgb, var(--fcard-accent) 70%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--fcard-accent) 70%, transparent);
+  border-bottom-right-radius: 3px;
+}
+
+.hero-nova__fcard:hover::before,
+.hero-nova__fcard:hover::after {
+  opacity: 1;
+}
+
+/* Glare sweep: one glossy pass across the glass */
+.hero-nova__fcard-sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -45%;
+  z-index: 0;
+  width: 36%;
+  background: linear-gradient(100deg,
+    transparent,
+    rgba(255, 255, 255, 0.05) 40%,
+    rgba(255, 255, 255, 0.11) 50%,
+    rgba(255, 255, 255, 0.05) 60%,
+    transparent);
+  transform: skewX(-14deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-nova__fcard:hover .hero-nova__fcard-sweep {
+  animation: fcardSweep 0.95s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fcardSweep {
+  0%   { left: -45%; opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { left: 108%; opacity: 0; }
+}
+
+/* Thumbnails: photos become accent duotones; icons stay line-art */
+.hero-nova__fcard-thumb {
+  position: relative;
+}
+
+.hero-nova__fcard-thumb--photo {
+  border-color: color-mix(in srgb, var(--fcard-accent) 26%, transparent);
+  background: color-mix(in srgb, var(--fcard-accent) 30%, #0a1626);
+}
+
+.hero-nova__fcard-thumb--photo img {
+  mix-blend-mode: luminosity;
+  opacity: 0.92;
+}
+
+.hero-nova__fcard-thumb--photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg,
+    color-mix(in srgb, var(--fcard-accent) 16%, transparent),
+    rgba(4, 12, 24, 0.42));
+}
+
+.hero-nova__fcard-thumb--icon {
+  color: var(--fcard-accent);
+  background: color-mix(in srgb, var(--fcard-accent) 12%, rgba(255, 255, 255, 0.02));
+}
+
+/* Status readout: slightly larger, tighter tracking, and a
+   brightened live countdown with stable tabular digits */
+.hero-nova__fcard-status {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+
+.hero-nova__fcount {
+  color: color-mix(in srgb, var(--fcard-accent) 45%, #ffffff);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Terminal cursor closing the labs beacon */
+.hero-nova__fcursor {
+  display: inline-block;
+  width: 7px;
+  height: 12px;
+  margin-left: 6px;
+  border-radius: 1px;
+  background: var(--fcard-accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--fcard-accent) 60%, transparent);
+  vertical-align: -2px;
+  animation: fcardCursorBlink 1.1s steps(2, start) infinite;
+}
+
+@keyframes fcardCursorBlink {
+  to { visibility: hidden; }
+}
+
+/* Arrow chip: a keypad-like affordance that fills on hover */
+.hero-nova__fcard-cta {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-left: 2px;
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, var(--fcard-accent) 30%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--fcard-accent) 8%, transparent);
+  color: var(--fcard-accent);
+  transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.hero-nova__fcard .hero-nova__fcard-arrow {
+  color: inherit;
+}
+
+.hero-nova__fcard:hover .hero-nova__fcard-cta {
+  background: color-mix(in srgb, var(--fcard-accent) 24%, transparent);
+  border-color: color-mix(in srgb, var(--fcard-accent) 55%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--fcard-accent) 22%, transparent);
+}
+
+/* Compact phones: keep the countdown to one tight line */
+@media (max-width: 620px) {
+  .hero-nova__fcount {
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-nova__fcard-sweep,
+  .hero-nova__fcursor {
+    animation: none;
+  }
+
+  .hero-nova__fcursor {
+    opacity: 1;
+  }
+}
