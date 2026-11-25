@@ -153,7 +153,6 @@ const TESTIMONIALS = [
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [activeAdvantage, setActiveAdvantage] = useState(1);
   const [audience, setAudience] = useState('individuals');
   const [slidePaused, setSlidePaused] = useState(false);
   // Heartbeat for the event beacon's countdown chip — a slow tick is
@@ -502,70 +501,35 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-alt advantages-section">
-        <div className="container">
-          <ScrollReveal>
-            <div className="advantages-header">
-              <div>
-                <span className="section-label">Academia Advantages</span>
-                <h2 className="section-title">Designed for Careers, Guided by Experts</h2>
-              </div>
-              <p className="section-subtitle">A practical learning environment built around real labs, certification readiness, competitive practice, and career support.</p>
+      <section className="intakes-band" aria-labelledby="intakes-title">
+        <div className="container intakes-band__inner">
+          <ScrollReveal className="intakes-band__lead">
+            <div>
+              <span className="section-label">Admissions</span>
+              <h2 className="intakes-title" id="intakes-title">Ongoing intakes, all year round.</h2>
+              <p className="intakes-desc">
+                New cohorts begin every month across full-time, part-time, and self-paced
+                formats. Applications are rolling — apply once, start when you&rsquo;re ready.
+              </p>
             </div>
-          </ScrollReveal>
-          <div className="advantages-board">
-            <ScrollReveal delay={0.05}>
-              <div className="advantages-command">
-                <span className="advantages-command__label">Career Readiness Map</span>
-                <h3 className="advantages-command__title">From first lab to job-ready portfolio.</h3>
-                <p className="advantages-command__desc">Every learner moves through a practical sequence: simulate, certify, compete, and launch.</p>
-                <div className="advantages-command__metrics">
-                  <div>
-                    <strong>01</strong>
-                    <span>Simulate</span>
-                  </div>
-                  <div>
-                    <strong>02</strong>
-                    <span>Certify</span>
-                  </div>
-                  <div>
-                    <strong>03</strong>
-                    <span>Compete</span>
-                  </div>
-                  <div>
-                    <strong>04</strong>
-                    <span>Launch</span>
-                  </div>
-                </div>
-              </div>
-            </ScrollReveal>
-            <div className="advantages-grid" aria-label="Academy advantages accordion">
-              {[
-                { title: 'Virtual Labs Environment', desc: 'Access real sandbox servers, virtual networks, and live attack simulations directly inside your browser. No local configuration required.' },
-                { title: 'Global Certifications', desc: 'Our curriculum strictly aligns with leading industry standards, preparing you for Cisco, CompTIA, AWS, EC-Council, and Microsoft exams.' },
-                { title: 'CTF Competitions', desc: 'Participate in regular Capture The Flag events and hackathons. Compete with peers globally to sharpen your practical defensive skills.' },
-                { title: 'Career Acceleration', desc: 'Benefit from dedicated mock interviews, CV optimization, and direct profile targeting for our network of global enterprise recruiters.' },
-              ].map((f, i) => (
-                <ScrollReveal key={i} delay={i * 0.08}>
-                  <div
-                    className={`feature-card${activeAdvantage === i ? ' feature-card--active' : ''}`}
-                    role="button"
-                    tabIndex={0}
-                    aria-pressed={activeAdvantage === i}
-                    onMouseEnter={() => setActiveAdvantage(i)}
-                    onFocus={() => setActiveAdvantage(i)}
-                    onClick={() => setActiveAdvantage(i)}
-                  >
-                    <span className="feature-card__step">{String(i + 1).padStart(2, '0')}</span>
-                    <div>
-                      <h3 className="feature-card__title">{f.title}</h3>
-                      <p className="feature-card__desc">{f.desc}</p>
-                    </div>
-                  </div>
-                </ScrollReveal>
+            <div className="intakes-chips" aria-label="Study formats">
+              {['Full-time', 'Part-time', 'Self-paced', 'Remote'].map(format => (
+                <span className="intakes-chip" key={format}>{format}</span>
               ))}
             </div>
-          </div>
+          </ScrollReveal>
+          <ScrollReveal delay={0.12} className="intakes-band__panel">
+            <span className="intakes-panel__label">Admissions desk</span>
+            <strong className="intakes-panel__title">Not sure where to start?</strong>
+            <p className="intakes-panel__desc">
+              Book a 15-minute call with an admissions advisor. We&rsquo;ll map your
+              background to the right pathway — no commitment required.
+            </p>
+            <div className="intakes-panel__actions">
+              <Link to="/contact" className="btn btn-primary btn-lg">Book a call <ArrowRight size={17} /></Link>
+              <Link to="/programs" className="btn btn-outline btn-lg">Browse programs</Link>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -617,13 +581,13 @@ export default function Home() {
           <ScrollReveal>
             <header className="featured-head featured-head--tight">
               <div className="featured-head__intro">
-                <span className="section-label">People and outcomes</span>
-                <h2 className="section-title featured-head__title">Skills that make a difference.</h2>
+                <span className="section-label">Alumni success stories</span>
+                <h2 className="section-title featured-head__title">Careers built on Cyberpro.</h2>
               </div>
               <div className="featured-head__aside">
                 <p className="featured-head__sub">
-                  Hear from professionals who have grown their capabilities with Cyberpro — from first
-                  certificate to specialist practice.
+                  From first certificate to specialist practice — hear from professionals
+                  who grew their careers with Cyberpro.
                 </p>
               </div>
             </header>
