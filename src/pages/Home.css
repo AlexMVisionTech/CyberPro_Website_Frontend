@@ -1597,7 +1597,7 @@
   font-size: 14px;
   color: var(--text-secondary);
   line-height: 1.65;
-  max-width: 100%;
+  max-width: 62ch;
   opacity: 0.82;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -4465,6 +4465,31 @@
 
   .home .hero__globe-scene {
     width: min(100%, 42vh, 440px);
+  }
+}
+
+/* Large Displays (≥1760px, tall): the page content widens, so the
+   hero channel follows — copy and globe scale up instead of drifting
+   apart as small islands in a wide field. */
+@media (min-width: 1760px) and (min-height: 820px) {
+  .hero-nova__layout {
+    gap: clamp(48px, 4vw, 96px);
+  }
+
+  .hero-nova__content {
+    max-width: 720px;
+  }
+
+  .home .hero__globe-panel {
+    max-width: 660px;
+  }
+
+  .home .hero__globe-scene {
+    width: min(100%, 52vh, 620px);
+  }
+
+  .hero-nova__fcard {
+    min-height: 78px;
   }
 }
 
