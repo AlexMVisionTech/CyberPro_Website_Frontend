@@ -7573,7 +7573,7 @@
       rgba(8, 24, 49, 0.93) 42%,
       rgba(6, 20, 42, 0.97) 74%,
       var(--navy) 100%),
-    url('/images/background.jpeg');
+    url('/images/background.jpeg?v=2');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -7604,7 +7604,7 @@
       rgba(6, 19, 40, 0.96) 76%,
       var(--navy) 100%),
     linear-gradient(168deg, #3d7fbf 0%, #15395f 48%, #0a1c38 100%),
-    url('/images/background.jpeg');
+    url('/images/background.jpeg?v=2');
   background-blend-mode: normal, color, normal;
   background-size: cover, cover, cover;
   background-position: center, center, center;
