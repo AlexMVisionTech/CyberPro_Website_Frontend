@@ -7578,3 +7578,35 @@
   background-position: center;
   background-repeat: no-repeat;
 }
+
+/* ============================================
+   HERO BACKDROP v4 — BRAND-GRADED DUOTONE
+   background.jpeg measured at 0.61 saturation,
+   200-220deg hue, bright-top/dark-bottom —
+   close to the palette but oversaturated and
+   uneven under a flat scrim. The fix: a color-
+   blend grade passes the photo's structure
+   through the site's own navy->azure ramp
+   (structure from the photo, hue+saturation
+   from the brand), then a lighter-touch scrim
+   lets the graded field breathe at the top
+   while easing to solid navy by the strip.
+   Layers: scrim (normal) / grade (color) /
+   photo (normal). Later wins.
+   ============================================ */
+
+.hero-nova {
+  background-color: var(--navy);
+  background-image:
+    linear-gradient(180deg,
+      rgba(8, 24, 48, 0.72) 0%,
+      rgba(7, 22, 44, 0.86) 46%,
+      rgba(6, 19, 40, 0.96) 76%,
+      var(--navy) 100%),
+    linear-gradient(168deg, #3d7fbf 0%, #15395f 48%, #0a1c38 100%),
+    url('/images/background.jpeg');
+  background-blend-mode: normal, color, normal;
+  background-size: cover, cover, cover;
+  background-position: center, center, center;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+}
