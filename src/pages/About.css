@@ -1346,3 +1346,26 @@
 .about-faculty .section-label {
   color: #2f619e;
 }
+
+/* ============================================
+   ABOUT v4.1 — FACULTY CARDS DESURFACED
+   The rectangular chips retire. The circular
+   portraits and type float on the section bg;
+   only the avatar keeps its hairline ring.
+   ============================================ */
+
+.faculty-card {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 6px 6px;
+}
+
+.faculty-card:hover {
+  border: 0;
+  box-shadow: none;
+}
+
+.faculty-card .faculty-linkedin:hover {
+  background: rgba(61, 120, 194, 0.08);
+}
