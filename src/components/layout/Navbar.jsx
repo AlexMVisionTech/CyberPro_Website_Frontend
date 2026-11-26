@@ -169,7 +169,7 @@ export default function Navbar() {
         </nav>
         <div className="navbar__mobile-footer">
           <span className="navbar__mobile-footer-label">Talk to us</span>
-          <a href="tel:+254767000000">0767-000-000</a>
+          <a href="tel:+254790030000">0790-030-000</a>
           <a href="mailto:admissions@cyberproglobal.com">admissions@cyberproglobal.com</a>
         </div>
       </div>

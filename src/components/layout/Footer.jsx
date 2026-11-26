@@ -24,7 +24,7 @@ export default function Footer() {
                </div>
                <div className="footer__contact-item">
                  <Phone size={14} />
-                 <a href="tel:+254767000000" style={{ color: 'inherit', textDecoration: 'none' }}>0767-000-000</a>
+                 <a href="tel:+254790030000" style={{ color: 'inherit', textDecoration: 'none' }}>0790-030-000</a>
                </div>
                <div className="footer__contact-item">
                  <Mail size={14} />

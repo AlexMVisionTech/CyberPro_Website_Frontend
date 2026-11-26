@@ -27,7 +27,7 @@ export default function Contact() {
           <h1 className="page-hero__title">Connect with <span className="hero-nova__title-accent">Cyberpro.</span></h1>
           <p className="page-hero__desc">Have questions about enrollment, team training, or partnerships? Contact our Nairobi team and we&rsquo;ll point you in the right direction.</p>
           <div className="contact-hero__chips">
-            <span className="contact-chip"><Phone size={14} aria-hidden="true" />+254 700 123 456</span>
+            <span className="contact-chip"><Phone size={14} aria-hidden="true" />0790-030-000</span>
             <span className="contact-chip"><Mail size={14} aria-hidden="true" />admissions@cyberproglobal.com</span>
             <span className="contact-chip"><MapPin size={14} aria-hidden="true" />APA Arcade, Nairobi</span>
           </div>
@@ -56,7 +56,7 @@ export default function Contact() {
                     <div className="contact-info-icon"><Phone size={19} aria-hidden="true" /></div>
                     <div>
                       <h3>Registry inquiries</h3>
-                      <p><a href="tel:+254700123456">+254 700 123 456</a><br /><a href="tel:+254733987654">+254 733 987 654</a></p>
+                      <p><a href="tel:+254790030000">0790-030-000</a></p>
                     </div>
                   </div>
                   <div className="contact-info-item">
