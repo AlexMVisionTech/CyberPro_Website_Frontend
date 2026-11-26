@@ -258,3 +258,161 @@
   0% { transform: translate3d(0, 0, 0); }
   100% { transform: translate3d(calc(-50% - 9px), 0, 0); }
 }
+
+/* ============================================
+   PARTNERS v3 — CREDENTIAL REGISTRY
+   The band now speaks the hero's ops-console
+   language: a live status dot on the kicker,
+   a slowly rotating endorsement seal (upright
+   text arcs, shield-check core), white
+   credential plates with archival index tags —
+   and a pure azure palette. The crimson ember
+   is retired: the hero above is now a graded
+   blue duotone, and the band flows straight
+   out of it without a hue break. Later wins.
+   ============================================ */
+
+.partners-section {
+  background:
+    radial-gradient(820px 300px at 50% -70px, rgba(125, 178, 255, 0.13), transparent 70%),
+    linear-gradient(180deg, var(--navy-light) 0%, var(--navy) 100%);
+  border-top: 1px solid rgba(125, 178, 255, 0.1);
+  border-bottom: 1px solid rgba(125, 178, 255, 0.08);
+}
+
+/* --- Registry kicker with a live verification dot --- */
+.partners-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: 'SF Mono', 'Fira Code', ui-monospace, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8aa5c6;
+  margin: 0 0 10px;
+}
+
+.partners-kicker::before {
+  content: none;
+}
+
+.partners-kicker__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7db2ff;
+  flex: 0 0 auto;
+  animation: partners-pulse 2.2s ease-out infinite;
+}
+
+@keyframes partners-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(125, 178, 255, 0.45); }
+  70% { box-shadow: 0 0 0 7px rgba(125, 178, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(125, 178, 255, 0); }
+}
+
+.partners-line {
+  color: #c3d0e0;
+}
+
+/* --- Rotating endorsement seal --- */
+.partners-seal {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  flex: 0 0 auto;
+  align-self: flex-end;
+}
+
+.partners-seal__rotor,
+.partners-seal__core {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.partners-seal__rotor {
+  animation: partners-seal-spin 34s linear infinite;
+  transform-origin: 50% 50%;
+}
+
+.partners-seal__text {
+  font-family: 'SF Mono', 'Fira Code', ui-monospace, Menlo, monospace;
+  font-size: 8px;
+  font-weight: 600;
+  fill: #9db9df;
+  text-anchor: middle;
+}
+
+.partners-seal__diamond {
+  fill: #7db2ff;
+  opacity: 0.85;
+}
+
+.partners-seal__core-ring {
+  fill: none;
+  stroke: rgba(125, 178, 255, 0.3);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+}
+
+.partners-seal__core-shield {
+  fill: none;
+  stroke: #7db2ff;
+  stroke-width: 1.5;
+}
+
+.partners-seal__core-check {
+  fill: none;
+  stroke: #7db2ff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes partners-seal-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* --- White credential plates with archival index tags --- */
+.partner-card {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
+  border-color: rgba(11, 26, 50, 0.06);
+}
+
+.partner-tag {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-family: 'SF Mono', 'Fira Code', ui-monospace, Menlo, monospace;
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #96a9c7;
+  transition: color 0.3s ease;
+}
+
+.partner-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(125, 178, 255, 0.6);
+  box-shadow: 0 18px 42px rgba(3, 11, 24, 0.45), 0 0 0 3px rgba(125, 178, 255, 0.14);
+}
+
+.partner-card:hover .partner-tag {
+  color: #5f8fca;
+}
+
+@media (max-width: 900px) {
+  .partners-seal { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partners-seal__rotor,
+  .partners-kicker__dot {
+    animation: none;
+  }
+}
