@@ -1,34 +1,25 @@
 /* ============================================
-   PARTNERS — DARK TRUST BAND
-   Flows straight out of the hero's navy field:
-   editorial statement + count block over a
-   marquee of white logo tiles.
+   PARTNERS — CREDENTIAL REGISTRY
+   The band flows out of the hero's graded navy
+   duotone in one 210deg family. It speaks the
+   hero's ops-console language: a monospace
+   registry kicker with a live verification dot,
+   and white credential plates — archival index
+   tags, azure hover ring — on a seamless GPU
+   marquee.
    ============================================ */
 
 .partners-section {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(52px, 7vw, 84px) 0 clamp(46px, 6vw, 68px);
-  background: linear-gradient(180deg, #081d3b 0%, var(--navy) 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: clamp(34px, 4.5vw, 54px) 0 clamp(28px, 3.8vw, 44px);
+  background:
+    radial-gradient(820px 300px at 50% -70px, rgba(125, 178, 255, 0.13), transparent 70%),
+    linear-gradient(180deg, var(--navy-light) 0%, var(--navy) 100%);
+  border-top: 1px solid rgba(125, 178, 255, 0.1);
+  border-bottom: 1px solid rgba(125, 178, 255, 0.08);
   color: #fff;
-}
-
-/* Ambient glows — one cool sky sheen, one crimson ember */
-.partners-glow {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.partners-glow--sky {
-  background: radial-gradient(900px 340px at 50% -50px, rgba(125, 178, 255, 0.16), transparent 70%);
-}
-
-.partners-glow--crimson {
-  background: radial-gradient(640px 280px at 88% 115%, rgba(254, 1, 28, 0.08), transparent 72%);
 }
 
 .partners-inner {
@@ -36,13 +27,13 @@
   z-index: 1;
 }
 
-/* --- Statement row: headline left, count block right --- */
+/* --- Statement row --- */
 .partners-statement {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: clamp(2rem, 4vw, 4.5rem);
-  margin-bottom: clamp(28px, 3.5vw, 42px);
+  margin-bottom: clamp(18px, 2.2vw, 26px);
 }
 
 .partners-statement__copy {
@@ -50,35 +41,43 @@
   min-width: 0;
 }
 
+/* --- Registry kicker with a live verification dot --- */
 .partners-kicker {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  font-size: 11.5px;
+  font-family: 'SF Mono', 'Fira Code', ui-monospace, Menlo, monospace;
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #92a9c4;
-  margin: 0 0 14px;
+  color: #8aa5c6;
+  margin: 0 0 10px;
 }
 
-.partners-kicker::before {
-  content: '';
-  width: 18px;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--primary), #ff7b8d);
+.partners-kicker__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7db2ff;
   flex: 0 0 auto;
+  animation: partners-pulse 2.2s ease-out infinite;
+}
+
+@keyframes partners-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(125, 178, 255, 0.45); }
+  70% { box-shadow: 0 0 0 7px rgba(125, 178, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(125, 178, 255, 0); }
 }
 
 .partners-line {
   font-family: var(--font-heading);
-  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-size: clamp(1.28rem, 1.9vw, 1.6rem);
   font-weight: 400;
-  line-height: 1.3;
+  line-height: 1.28;
   letter-spacing: -0.02em;
-  color: #b9c8da;
-  max-width: 28ch;
+  color: #c3d0e0;
+  max-width: 34ch;
   margin: 0;
   text-wrap: balance;
 }
@@ -88,7 +87,7 @@
   font-weight: 600;
 }
 
-/* --- Marquee of white tiles --- */
+/* --- Marquee: seamless GPU transport --- */
 .partners-marquee-container {
   width: 100%;
   overflow: hidden;
@@ -101,6 +100,8 @@
   display: flex;
   gap: 18px;
   width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
   animation: partners-marquee 36s linear infinite;
 }
 
@@ -109,33 +110,51 @@
 }
 
 @keyframes partners-marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(calc(-50% - 9px)); }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(calc(-50% - 9px), 0, 0); }
 }
 
+/* --- White credential plates with archival index tags --- */
 .partner-card {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 200px;
-  padding: 20px;
-  background: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius: 14px;
+  width: 184px;
+  padding: 13px;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
+  border: 1px solid rgba(11, 26, 50, 0.06);
+  border-radius: 12px;
   box-shadow: 0 12px 32px rgba(3, 11, 24, 0.35);
   flex-shrink: 0;
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
+.partner-tag {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-family: 'SF Mono', 'Fira Code', ui-monospace, Menlo, monospace;
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #96a9c7;
+  transition: color 0.3s ease;
+}
+
 .partner-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(254, 1, 28, 0.55);
-  box-shadow: 0 18px 42px rgba(3, 11, 24, 0.45), 0 0 0 3px rgba(254, 1, 28, 0.12);
+  border-color: rgba(125, 178, 255, 0.6);
+  box-shadow: 0 18px 42px rgba(3, 11, 24, 0.45), 0 0 0 3px rgba(125, 178, 255, 0.14);
+}
+
+.partner-card:hover .partner-tag {
+  color: #5f8fca;
 }
 
 .partner-logo-wrapper {
   width: 100%;
-  height: 74px;
+  height: 54px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -161,70 +180,6 @@
     align-items: flex-start;
     gap: 1.5rem;
   }
-
-  .partners-line {
-    max-width: 24ch;
-  }
-}
-
-@media (max-width: 640px) {
-  .partner-card {
-    width: 156px;
-    padding: 14px;
-    border-radius: 12px;
-  }
-
-  .partner-logo-wrapper {
-    height: 58px;
-  }
-}
-
-/* --- Reduced motion: settle into a centered wrap --- */
-@media (prefers-reduced-motion: reduce) {
-  .partners-marquee {
-    animation: none;
-    flex-wrap: wrap;
-    width: 100%;
-    justify-content: center;
-    gap: 14px;
-  }
-}
-
-/* ============================================
-   PARTNERS v2 — TIGHTENED BAND
-   A slimmer trust strip: shorter padding bands,
-   a two-line headline, and half-height logo
-   tiles, so the marquee reads as a ribbon
-   instead of a full section. Later wins.
-   ============================================ */
-
-.partners-section {
-  padding: clamp(34px, 4.5vw, 54px) 0 clamp(28px, 3.8vw, 44px);
-}
-
-.partners-statement {
-  margin-bottom: clamp(18px, 2.2vw, 26px);
-}
-
-.partners-kicker {
-  margin-bottom: 9px;
-  font-size: 11px;
-}
-
-.partners-line {
-  font-size: clamp(1.28rem, 1.9vw, 1.6rem);
-  max-width: 34ch;
-  line-height: 1.28;
-}
-
-.partner-card {
-  width: 184px;
-  padding: 13px;
-  border-radius: 12px;
-}
-
-.partner-logo-wrapper {
-  height: 54px;
 }
 
 @media (max-width: 640px) {
@@ -238,180 +193,16 @@
   }
 }
 
-/* ============================================
-   MARQUEE v2 — SEAMLESS TRANSPORT
-   Promote the strip to its own compositor layer
-   (translate3d + will-change) so the loop runs
-   on the GPU without main-thread stutter, and
-   all logos load eagerly so no tile pops in
-   mid-scroll. Loop math stays: one copy width
-   plus one gap = an invisible wrap.
-   ============================================ */
-
-.partners-marquee {
-  will-change: transform;
-  backface-visibility: hidden;
-  animation: partners-marquee 36s linear infinite;
-}
-
-@keyframes partners-marquee {
-  0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(calc(-50% - 9px), 0, 0); }
-}
-
-/* ============================================
-   PARTNERS v3 — CREDENTIAL REGISTRY
-   The band now speaks the hero's ops-console
-   language: a live status dot on the kicker,
-   a slowly rotating endorsement seal (upright
-   text arcs, shield-check core), white
-   credential plates with archival index tags —
-   and a pure azure palette. The crimson ember
-   is retired: the hero above is now a graded
-   blue duotone, and the band flows straight
-   out of it without a hue break. Later wins.
-   ============================================ */
-
-.partners-section {
-  background:
-    radial-gradient(820px 300px at 50% -70px, rgba(125, 178, 255, 0.13), transparent 70%),
-    linear-gradient(180deg, var(--navy-light) 0%, var(--navy) 100%);
-  border-top: 1px solid rgba(125, 178, 255, 0.1);
-  border-bottom: 1px solid rgba(125, 178, 255, 0.08);
-}
-
-/* --- Registry kicker with a live verification dot --- */
-.partners-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-family: 'SF Mono', 'Fira Code', ui-monospace, Menlo, monospace;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #8aa5c6;
-  margin: 0 0 10px;
-}
-
-.partners-kicker::before {
-  content: none;
-}
-
-.partners-kicker__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #7db2ff;
-  flex: 0 0 auto;
-  animation: partners-pulse 2.2s ease-out infinite;
-}
-
-@keyframes partners-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(125, 178, 255, 0.45); }
-  70% { box-shadow: 0 0 0 7px rgba(125, 178, 255, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(125, 178, 255, 0); }
-}
-
-.partners-line {
-  color: #c3d0e0;
-}
-
-/* --- Rotating endorsement seal --- */
-.partners-seal {
-  position: relative;
-  width: 104px;
-  height: 104px;
-  flex: 0 0 auto;
-  align-self: flex-end;
-}
-
-.partners-seal__rotor,
-.partners-seal__core {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.partners-seal__rotor {
-  animation: partners-seal-spin 34s linear infinite;
-  transform-origin: 50% 50%;
-}
-
-.partners-seal__text {
-  font-family: 'SF Mono', 'Fira Code', ui-monospace, Menlo, monospace;
-  font-size: 8px;
-  font-weight: 600;
-  fill: #9db9df;
-  text-anchor: middle;
-}
-
-.partners-seal__diamond {
-  fill: #7db2ff;
-  opacity: 0.85;
-}
-
-.partners-seal__core-ring {
-  fill: none;
-  stroke: rgba(125, 178, 255, 0.3);
-  stroke-width: 1;
-  stroke-dasharray: 2 5;
-}
-
-.partners-seal__core-shield {
-  fill: none;
-  stroke: #7db2ff;
-  stroke-width: 1.5;
-}
-
-.partners-seal__core-check {
-  fill: none;
-  stroke: #7db2ff;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-@keyframes partners-seal-spin {
-  to { transform: rotate(360deg); }
-}
-
-/* --- White credential plates with archival index tags --- */
-.partner-card {
-  position: relative;
-  background: linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
-  border-color: rgba(11, 26, 50, 0.06);
-}
-
-.partner-tag {
-  position: absolute;
-  top: 8px;
-  right: 10px;
-  font-family: 'SF Mono', 'Fira Code', ui-monospace, Menlo, monospace;
-  font-size: 7.5px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: #96a9c7;
-  transition: color 0.3s ease;
-}
-
-.partner-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(125, 178, 255, 0.6);
-  box-shadow: 0 18px 42px rgba(3, 11, 24, 0.45), 0 0 0 3px rgba(125, 178, 255, 0.14);
-}
-
-.partner-card:hover .partner-tag {
-  color: #5f8fca;
-}
-
-@media (max-width: 900px) {
-  .partners-seal { display: none; }
-}
-
+/* --- Reduced motion: settle into a centered wrap --- */
 @media (prefers-reduced-motion: reduce) {
-  .partners-seal__rotor,
+  .partners-marquee {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    gap: 14px;
+  }
+
   .partners-kicker__dot {
     animation: none;
   }
