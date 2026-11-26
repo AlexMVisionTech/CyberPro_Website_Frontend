@@ -18,10 +18,6 @@ export default function Partners() {
         <ScrollReveal>
           <header className="partners-statement">
             <div className="partners-statement__copy">
-              <p className="partners-kicker">
-                <span className="partners-kicker__dot" />
-                Institutional Trust · Registry
-              </p>
               <h2 className="partners-line">
                 Trusted by <strong>leading universities</strong>, <strong>government agencies</strong>, and{' '}
                 <strong>industry partners</strong>.

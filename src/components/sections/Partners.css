@@ -38,35 +38,6 @@
   min-width: 0;
 }
 
-/* --- Registry kicker with a live verification dot --- */
-.partners-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-family: 'SF Mono', 'Fira Code', ui-monospace, Menlo, monospace;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #35547e;
-  margin: 0 0 10px;
-}
-
-.partners-kicker__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #2f7dd1;
-  flex: 0 0 auto;
-  animation: partners-pulse 2.2s ease-out infinite;
-}
-
-@keyframes partners-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(47, 125, 209, 0.35); }
-  70% { box-shadow: 0 0 0 7px rgba(125, 178, 255, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(125, 178, 255, 0); }
-}
-
 .partners-line {
   font-family: var(--font-heading);
   font-size: clamp(1.28rem, 1.9vw, 1.6rem);
@@ -200,9 +171,6 @@
     gap: 14px;
   }
 
-  .partners-kicker__dot {
-    animation: none;
-  }
 }
 
 /* 2026-11 review: band repainted flat white. The archive comments above
