@@ -1,12 +1,12 @@
 /* ============================================
-   PARTNERS — CREDENTIAL REGISTRY
-   The band flows out of the hero's graded navy
-   duotone in one 210deg family. It speaks the
-   hero's ops-console language: a monospace
-   registry kicker with a live verification dot,
-   and white credential plates — archival index
-   tags, azure hover ring — on a seamless GPU
-   marquee.
+   PARTNERS — CREDENTIAL REGISTRY RIBBON
+   A white-blue fade that carries the page out
+   of the hero: solid navy at the seam, easing
+   through the steel-azure family into an
+   ice-white foot that dissolves into the light
+   content band below. The registry kicker (live
+   verification dot) and the credential plates
+   ride the gradient. Later wins.
    ============================================ */
 
 .partners-section {
@@ -16,9 +16,8 @@
   padding: clamp(34px, 4.5vw, 54px) 0 clamp(28px, 3.8vw, 44px);
   background:
     radial-gradient(820px 300px at 50% -70px, rgba(125, 178, 255, 0.13), transparent 70%),
-    linear-gradient(180deg, var(--navy-light) 0%, var(--navy) 100%);
+    linear-gradient(180deg, var(--navy) 0%, #0e2c52 24%, #1d4a7c 46%, #3a74a8 62%, #7fadd6 74%, #c9e0f2 85%, #eef3f8 92%, #f5f6f8 100%);
   border-top: 1px solid rgba(125, 178, 255, 0.1);
-  border-bottom: 1px solid rgba(125, 178, 255, 0.08);
   color: #fff;
 }
 
@@ -51,7 +50,7 @@
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #8aa5c6;
+  color: #9db9df;
   margin: 0 0 10px;
 }
 
@@ -76,14 +75,14 @@
   font-weight: 400;
   line-height: 1.28;
   letter-spacing: -0.02em;
-  color: #c3d0e0;
+  color: #d4e0ee;
   max-width: 34ch;
   margin: 0;
   text-wrap: balance;
 }
 
 .partners-line strong {
-  color: #f4f7fb;
+  color: #ffffff;
   font-weight: 600;
 }
 
@@ -123,9 +122,9 @@
   width: 184px;
   padding: 13px;
   background: linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
-  border: 1px solid rgba(11, 26, 50, 0.06);
+  border: 1px solid rgba(11, 26, 50, 0.08);
   border-radius: 12px;
-  box-shadow: 0 12px 32px rgba(3, 11, 24, 0.35);
+  box-shadow: 0 14px 34px rgba(10, 35, 74, 0.22);
   flex-shrink: 0;
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
 }
@@ -145,7 +144,7 @@
 .partner-card:hover {
   transform: translateY(-4px);
   border-color: rgba(125, 178, 255, 0.6);
-  box-shadow: 0 18px 42px rgba(3, 11, 24, 0.45), 0 0 0 3px rgba(125, 178, 255, 0.14);
+  box-shadow: 0 18px 40px rgba(10, 35, 74, 0.28), 0 0 0 3px rgba(125, 178, 255, 0.16);
 }
 
 .partner-card:hover .partner-tag {
