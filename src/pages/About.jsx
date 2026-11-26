@@ -27,19 +27,19 @@ const VALUES = [
     title: 'Technical Integrity',
     desc: 'We deliver realistic labs that challenge student capacities rather than simple certificates of attendance.',
     practice: '95% of the syllabus maps to sandbox terminals and live topologies.',
-    accent: '#7dd3fc',
+    accent: '#3d78c2',
   },
   {
     title: 'Inclusive Growth',
     desc: 'We dedicate scholarship portions and entry points to bridge gender gaps in cybersecurity and machine learning.',
     practice: 'Scholarship portions and beginner-friendly entry points in every intake.',
-    accent: '#35d08a',
+    accent: '#2f619e',
   },
   {
     title: 'Global Outlook',
     desc: 'Our training modules mirror curriculum standards expected by major international employers.',
     practice: 'Curriculum mapped to Cisco, EC-Council, and AWS certification paths.',
-    accent: '#f4b63f',
+    accent: '#22508c',
   },
 ];
 
@@ -49,13 +49,13 @@ const FACULTY = [
   { initials: 'OP', name: 'Orifah W. WYDLER Peter', role: 'Director, Cyberpro', creds: 'MSc ITM, ITIL, PRINCE2, CEH, CISM, CHFI, CISA', linkedin: 'https://www.linkedin.com/in/orifah-w-wydler-peter-msc-itm-itil-prince2-ceh-cism-chfi-cisa-01a90117/', img: '/images/faculty/orife.webp?v=2' },
   { initials: 'BK', name: 'Benta Kamau', role: 'Director, AI Strategy, Governance & Digital Risk', creds: 'LLB, PgDL', linkedin: 'https://www.linkedin.com/in/benta-kamau/', img: '/images/faculty/benta.webp?v=2' },
   { initials: 'MO', name: 'Martine Osike', role: 'Chief Technology Officer (CTO)', creds: '', linkedin: 'https://www.linkedin.com/in/martine-osike-636625b9/', img: '/images/faculty/martine.webp?v=2' },
-  { initials: 'MM', name: 'Mathew Mwakoma', role: 'Marketing Officer', creds: '', linkedin: 'https://www.linkedin.com/in/mathew-mwakoma-b167b9290', img: '/images/faculty/mathew.webp?v=2' },
-  { initials: 'JMu', name: 'Jeniffer Mutave', role: 'Business Manager', creds: '', linkedin: 'https://www.linkedin.com/in/jeniffer-mutave/', img: '/images/faculty/Jani.webp?v=2' },
-  { initials: 'CM', name: 'Christian Munene', role: 'Marketing lead', creds: '', linkedin: 'https://www.linkedin.com/in/christian-munene-54623a2b7/', img: '/images/faculty/munene.webp?v=2' },
-  { initials: 'JM', name: 'Mwera M. Alex', role: 'AI & Data Engineer', creds: '', linkedin: 'https://www.linkedin.com/in/alex-mwera-222256y/', img: '/images/faculty/alex.webp?v=2' },
-  { initials: 'SM', name: 'Sandra Brenda (Muriuki) Mukami Huma', role: 'Head of Human Resource', creds: '', linkedin: 'https://www.linkedin.com/in/sandra-brenda-mukami-612735307/', img: '/images/faculty/Sandra.webp?v=2' },
-  { initials: 'ES', name: 'Emmaculate Chepkoech', role: 'UON Branch Manager', creds: '', linkedin: 'https://www.linkedin.com/in/emma-sybl-4004b5283' },
-  { initials: 'KE', name: 'Emmanuel Kiptum', role: 'Software Engineer', creds: '', linkedin: '#', img: '' },
+  { initials: 'CM', name: 'Christian Munene', role: 'Lead strategist', creds: '', linkedin: 'https://www.linkedin.com/in/christian-munene-54623a2b7/', img: '/images/faculty/munene.webp?v=2' },
+  { initials: 'MM', name: 'Matthew Mwakoma', role: 'Center Manager, Daystar University', creds: '', linkedin: 'https://www.linkedin.com/in/mathew-mwakoma-b167b9290', img: '/images/faculty/mathew.webp?v=2' },
+  { initials: 'JM', name: 'Jennifer Mutave', role: 'Marketing Lead', creds: '', linkedin: 'https://www.linkedin.com/in/jeniffer-mutave/', img: '/images/faculty/Jani.webp?v=2' },
+  { initials: 'SM', name: 'Sandra Mukami', role: 'Communications and Public Relations', creds: '', linkedin: 'https://www.linkedin.com/in/sandra-brenda-mukami-612735307/', img: '/images/faculty/Sandra.webp?v=2' },
+  { initials: 'ES', name: 'Emmaculate Chepkoech', role: 'UON Branch Manager', creds: '', linkedin: 'https://www.linkedin.com/in/emma-sybl-4004b5283', img: '/images/faculty/emma.webp?v=2'  },
+  { initials: 'KE', name: 'Emmanuel Kiptum', role: 'IT Business Analyst', creds: '', linkedin: 'https://www.linkedin.com/in/emmanuel-kiptum-60539444a/', img: '/images/faculty/manuu.webp?v=2' },
+  { initials: 'JM', name: 'Mwera M. Alex', role: 'Cybersecurity & AI Instructor', creds: '', linkedin: 'https://www.linkedin.com/in/alex-mwera-222256y/', img: '/images/faculty/alex.webp?v=2' },
 ];
 
 const STORY_CHAPTERS = [
@@ -87,7 +87,7 @@ export default function About() {
       </section>
 
       {/* Purpose Section */}
-      <section className="section">
+      <section className="section about-purpose-section">
         <div className="container">
           <div className="grid grid-2" style={{ alignItems: 'center', gap: '64px' }}>
             <ScrollReveal>
@@ -138,7 +138,7 @@ export default function About() {
           <div className="story-chapters">
             {STORY_CHAPTERS.map((chapter, i) => (
               <ScrollReveal key={chapter.num} delay={i * 0.08}>
-                <article className="story-chapter" style={{ '--chapter-accent': ['#7dd3fc', '#b18cff', '#ff5f6f', '#f4b63f'][i] }}>
+                <article className="story-chapter" style={{ '--chapter-accent': ['#98c6ff', '#6fa3ea', '#4d86d2', '#3268b8'][i] }}>
                   <div className="story-chapter__photo">
                     <img src={chapter.img} alt={chapter.title} loading="lazy" />
                     <span className="story-chapter__num">{chapter.num}</span>
@@ -155,7 +155,7 @@ export default function About() {
       </section>
 
       {/* Core Values */}
-      <section className="section section-alt">
+      <section className="section section-alt about-values-section">
         <div className="container">
           <ScrollReveal>
             <div style={{ textAlign: 'center' }}>
