@@ -35,8 +35,7 @@ export default function Partners() {
             <div className="partners-marquee">
               {[...PARTNER_LOGOS, ...PARTNER_LOGOS].map((partner, index) => (
                 <div className="partner-card" key={index}>
-                  <span className="partner-tag">Nº{String((index % PARTNER_LOGOS.length) + 1).padStart(2, '0')}</span>
-                  <div className="partner-logo-wrapper">
+                    <div className="partner-logo-wrapper">
                     <img
                       src={partner.src}
                       alt=""
