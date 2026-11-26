@@ -1,5 +1,5 @@
 /* ============================================
-   PARTNERS — CREDENTIAL REGISTRY RIBBON
+   PARTNERS — REGISTRY ON WHITE
    A white-blue fade that carries the page out
    of the hero: solid navy at the seam, easing
    through the steel-azure family into an
@@ -14,11 +14,9 @@
   isolation: isolate;
   overflow: hidden;
   padding: clamp(34px, 4.5vw, 54px) 0 clamp(28px, 3.8vw, 44px);
-  background:
-    radial-gradient(820px 300px at 50% -70px, rgba(125, 178, 255, 0.13), transparent 70%),
-    linear-gradient(180deg, var(--navy) 0%, #0e2c52 24%, #1d4a7c 46%, #3a74a8 62%, #7fadd6 74%, #c9e0f2 85%, #eef3f8 92%, #f5f6f8 100%);
-  border-top: 1px solid rgba(125, 178, 255, 0.1);
-  color: #fff;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(16, 38, 66, 0.06);
+  color: #0a2545;
 }
 
 .partners-inner {
@@ -50,7 +48,7 @@
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #9db9df;
+  color: #35547e;
   margin: 0 0 10px;
 }
 
@@ -58,13 +56,13 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #7db2ff;
+  background: #2f7dd1;
   flex: 0 0 auto;
   animation: partners-pulse 2.2s ease-out infinite;
 }
 
 @keyframes partners-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(125, 178, 255, 0.45); }
+  0% { box-shadow: 0 0 0 0 rgba(47, 125, 209, 0.35); }
   70% { box-shadow: 0 0 0 7px rgba(125, 178, 255, 0); }
   100% { box-shadow: 0 0 0 0 rgba(125, 178, 255, 0); }
 }
@@ -75,14 +73,14 @@
   font-weight: 400;
   line-height: 1.28;
   letter-spacing: -0.02em;
-  color: #d4e0ee;
+  color: #16334f;
   max-width: 34ch;
   margin: 0;
   text-wrap: balance;
 }
 
 .partners-line strong {
-  color: #ffffff;
+  color: #071933;
   font-weight: 600;
 }
 
@@ -121,10 +119,10 @@
   justify-content: center;
   width: 184px;
   padding: 13px;
-  background: linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
-  border: 1px solid rgba(11, 26, 50, 0.08);
+  background: #ffffff;
+  border: 1px solid rgba(11, 26, 50, 0.1);
   border-radius: 12px;
-  box-shadow: 0 14px 34px rgba(10, 35, 74, 0.22);
+  box-shadow: 0 12px 28px rgba(10, 35, 74, 0.12);
   flex-shrink: 0;
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
 }
@@ -143,12 +141,12 @@
 
 .partner-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(125, 178, 255, 0.6);
-  box-shadow: 0 18px 40px rgba(10, 35, 74, 0.28), 0 0 0 3px rgba(125, 178, 255, 0.16);
+  border-color: rgba(47, 125, 209, 0.55);
+  box-shadow: 0 18px 38px rgba(10, 35, 74, 0.18), 0 0 0 3px rgba(47, 125, 209, 0.12);
 }
 
 .partner-card:hover .partner-tag {
-  color: #5f8fca;
+  color: #2f7dd1;
 }
 
 .partner-logo-wrapper {
@@ -206,3 +204,6 @@
     animation: none;
   }
 }
+
+/* 2026-11 review: band repainted flat white. The archive comments above
+   describe earlier iterations (dark band, then white-blue fade). */
