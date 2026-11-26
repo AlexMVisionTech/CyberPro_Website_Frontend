@@ -1346,3 +1346,45 @@
 .about-faculty .section-label {
   color: #2f619e;
 }
+
+/* ============================================
+   ABOUT v4 — HEX PORTRAITS RESTORED
+   The operator-badge hexagons return for the
+   Academy Faculty - same DNA as the hero's hex
+   marks - now on the v3 quiet-white chips and
+   in the page's azure ink. Later wins.
+   ============================================ */
+
+.faculty-avatar {
+  width: 86px;
+  height: 96px;
+  margin: 0 auto 16px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  background: linear-gradient(160deg, rgba(125, 178, 255, 0.16), rgba(13, 36, 66, 0.1));
+  filter: drop-shadow(0 10px 20px rgba(7, 25, 51, 0.16)) drop-shadow(0 0 12px rgba(125, 178, 255, 0.35));
+  transition: filter 0.3s ease;
+}
+
+.faculty-card:hover .faculty-avatar {
+  filter: drop-shadow(0 14px 26px rgba(7, 25, 51, 0.2)) drop-shadow(0 0 18px rgba(125, 178, 255, 0.55));
+}
+
+.faculty-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.faculty-avatar span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 600;
+  color: #1c6ea8;
+}
